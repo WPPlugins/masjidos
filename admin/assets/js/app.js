@@ -24,6 +24,7 @@
 		prayers: [],
 		nextPrayer: null,
 		prayerMeta: null,
+		hijriDate: null,
 		announcements: [],
 		dashboardAnnouncements: [],
 		editingAnnouncement: 0,
@@ -54,6 +55,8 @@
 	var announcementsHtml = window.itmms.announcements.announcementsHtml;
 	var docsHtml = window.itmms.docs.docsHtml;
 	var eventsHtml = window.itmms.events.eventsHtml;
+	var featuresHtml = window.itmms.features.featuresHtml;
+	var bindFeaturesEvents = window.itmms.features.bindFeaturesEvents;
 	
 	// Import sub-helpers
 	var prayerNameLabel = window.itmms.dashboard.prayerNameLabel;
@@ -72,6 +75,8 @@
 					navButton( 'dashboard', 'clock', __( 'Dashboard', 'masjidos' ), true ) +
 					( state.settings.modules.announcements ? navButton( 'announcements', 'megaphone', __( 'Notices', 'masjidos' ), false ) : '' ) +
 					( state.settings.modules.events ? navButton( 'events', 'calendar', __( 'Events', 'masjidos' ), false ) : '' ) +
+					( state.settings.modules.duas_azkar ? navLink( data.adminUrl + 'edit.php?post_type=itmms_dua', 'book', __( 'Duas Library', 'masjidos' ) ) : '' ) +
+					navButton( 'features', 'star', __( 'Features', 'masjidos' ), false ) +
 					navButton( 'modules', 'settings', __( 'Modules', 'masjidos' ), false ) +
 					navButton( 'settings', 'settings', __( 'Settings', 'masjidos' ), false ) +
 					navButton( 'docs', 'book', __( 'Docs', 'masjidos' ), false ) +
@@ -90,6 +95,7 @@
 					'<div class="itmms-tab-content active" id="itmms-tab-dashboard">' + dashboardHtml() + '</div>' +
 					'<div class="itmms-tab-content" id="itmms-tab-announcements">' + announcementsHtml() + '</div>' +
 					'<div class="itmms-tab-content" id="itmms-tab-events">' + eventsHtml() + '</div>' +
+					'<div class="itmms-tab-content" id="itmms-tab-features">' + featuresHtml() + '</div>' +
 					'<div class="itmms-tab-content" id="itmms-tab-modules">' + modulesHtml() + '</div>' +
 					'<div class="itmms-tab-content" id="itmms-tab-settings">' + settingsHtml() + '</div>' +
 					'<div class="itmms-tab-content" id="itmms-tab-docs">' + docsHtml() + '</div>' +
@@ -98,6 +104,7 @@
 		'</div>';
 
 		bindEvents();
+		bindFeaturesEvents();
 		switchTab( state.activeTab );
 		activateSettingsTab( state.settingsTab );
 		activateDocsTab( state.docsTab );
@@ -107,6 +114,10 @@
 
 	function navButton( tab, iconName, label, active ) {
 		return '<button class="itmms-nav-item' + ( active ? ' active' : '' ) + '" data-tab="' + esc( tab ) + '">' + icon( iconName ) + '<span>' + esc( label ) + '</span></button>';
+	}
+
+	function navLink( href, iconName, label ) {
+		return '<a class="itmms-nav-item" href="' + esc( href ) + '">' + icon( iconName ) + '<span>' + esc( label ) + '</span></a>';
 	}
 
 	function bindEvents() {
@@ -119,7 +130,7 @@
 			adminbarExit.addEventListener( 'click', exitToWordPress );
 		}
 
-		app.querySelectorAll( '.itmms-nav-item' ).forEach( function ( btn ) {
+		app.querySelectorAll( '.itmms-nav-item[data-tab]' ).forEach( function ( btn ) {
 			btn.addEventListener( 'click', function () { switchTab( btn.getAttribute( 'data-tab' ), 'push' ); } );
 		} );
 
@@ -400,10 +411,92 @@
 				activateSettingsTab( tab.getAttribute( 'data-settings-tab' ), 'push' );
 			} );
 		} );
+
+		var detectBtn = document.getElementById( 'itmms-detect-location' );
+		if ( detectBtn ) {
+			detectBtn.addEventListener( 'click', function () {
+				if ( ! navigator.geolocation ) {
+					window.alert( __( 'Geolocation is not supported by your browser.', 'masjidos' ) );
+					return;
+				}
+				detectBtn.disabled = true;
+				var originalText = detectBtn.innerHTML;
+				detectBtn.textContent = __( 'Detecting location...', 'masjidos' );
+
+				navigator.geolocation.getCurrentPosition(
+					function ( position ) {
+						var lat = position.coords.latitude.toFixed( 4 );
+						var lng = position.coords.longitude.toFixed( 4 );
+						var latInput = document.querySelector( 'input[name="latitude"]' );
+						var lngInput = document.querySelector( 'input[name="longitude"]' );
+						if ( latInput ) {
+							latInput.value = lat;
+							state.settings.latitude = lat;
+						}
+						if ( lngInput ) {
+							lngInput.value = lng;
+							state.settings.longitude = lng;
+						}
+
+						// Detect timezone based on browser if supported
+						try {
+							var detectedTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+							var tzInput = document.querySelector( 'input[name="timezone"]' );
+							if ( detectedTimezone && tzInput ) {
+								tzInput.value = detectedTimezone;
+								state.settings.timezone = detectedTimezone;
+
+								// Clean up or update warnings
+								var warning = document.getElementById( 'itmms-timezone-mismatch-warning' );
+								if ( warning ) {
+									if ( window.itmmData && window.itmmData.siteTimezone && detectedTimezone === window.itmmData.siteTimezone ) {
+										warning.style.display = 'none';
+									} else {
+										warning.style.display = 'block';
+										var code = warning.querySelectorAll( 'code' );
+										if ( code.length >= 1 ) {
+											code[0].textContent = detectedTimezone;
+										}
+										if ( code.length >= 2 && window.itmmData.siteTimezone ) {
+											code[1].textContent = window.itmmData.siteTimezone;
+										}
+									}
+								}
+							}
+						} catch ( e ) {}
+
+						detectBtn.disabled = false;
+						detectBtn.innerHTML = originalText;
+						window.alert( __( 'Location detected and coordinates updated.', 'masjidos' ) );
+					},
+					function ( error ) {
+						detectBtn.disabled = false;
+						detectBtn.innerHTML = originalText;
+						window.alert( __( 'Unable to detect location. Please input coordinates manually.', 'masjidos' ) );
+					},
+					{ enableHighAccuracy: true, timeout: 8000 }
+				);
+			} );
+		}
+
+		app.querySelectorAll( '[data-copy-tv-url]' ).forEach( function ( btn ) {
+			btn.addEventListener( 'click', function () {
+				var url = btn.getAttribute( 'data-url' );
+				if ( navigator.clipboard && navigator.clipboard.writeText ) {
+					navigator.clipboard.writeText( url ).then( function () {
+						var originalText = btn.textContent;
+						btn.textContent = __( 'Copied!', 'masjidos' );
+						setTimeout( function () { btn.textContent = originalText; }, 2000 );
+					} );
+				} else {
+					window.alert( __( 'Copy failed. Please copy the URL manually.', 'masjidos' ) );
+				}
+			} );
+		} );
 	}
 
 	function activateSettingsTab( key, historyMode ) {
-		if ( [ 'profile', 'calculation', 'adjustments', 'iqamah', 'jumuah', 'public' ].indexOf( key ) === -1 ) {
+		if ( [ 'profile', 'calculation', 'adjustments', 'iqamah', 'jumuah', 'tv', 'public' ].indexOf( key ) === -1 ) {
 			key = 'profile';
 		}
 		state.settingsTab = key;
@@ -520,6 +613,8 @@
 		var output = app.querySelector( '[data-generated-shortcode]' );
 		var jumuahOutput = app.querySelector( '[data-generated-jumuah-shortcode]' );
 		var monthlyOutput = app.querySelector( '[data-generated-monthly-shortcode]' );
+		var calendarOutput = app.querySelector( '[data-generated-calendar-shortcode]' );
+		var duasOutput = app.querySelector( '[data-generated-duas-shortcode]' );
 		var announcementOutput = app.querySelector( '[data-generated-announcement-shortcode]' );
 		var eventsOutput = app.querySelector( '[data-generated-events-shortcode]' );
 
@@ -533,6 +628,12 @@
 			if ( monthlyOutput ) {
 				monthlyOutput.textContent = generatedMonthlyShortcode();
 			}
+			if ( calendarOutput ) {
+				calendarOutput.textContent = generatedCalendarShortcode();
+			}
+			if ( duasOutput ) {
+				duasOutput.textContent = generatedDuasShortcode();
+			}
 			if ( announcementOutput ) {
 				announcementOutput.textContent = generatedAnnouncementShortcode();
 			}
@@ -541,7 +642,7 @@
 			}
 		}
 
-		app.querySelectorAll( '[data-builder-design], [data-builder-language], [data-builder-title], [data-builder-qibla], [data-builder-meta], [data-builder-iqamah], [data-jumuah-builder-design], [data-jumuah-builder-language], [data-jumuah-builder-title], [data-jumuah-builder-meta], [data-monthly-builder-design], [data-monthly-builder-month], [data-monthly-builder-year], [data-monthly-builder-language], [data-monthly-builder-title], [data-monthly-builder-iqamah], [data-monthly-builder-navigation], [data-announcement-builder-design], [data-announcement-builder-language], [data-announcement-builder-type], [data-announcement-builder-limit], [data-announcement-builder-title], [data-announcement-builder-date], [data-events-builder-design], [data-events-builder-language], [data-events-builder-limit], [data-events-builder-title]' ).forEach( function ( input ) {
+		app.querySelectorAll( '[data-builder-design], [data-builder-language], [data-builder-title], [data-builder-qibla], [data-builder-meta], [data-builder-iqamah], [data-jumuah-builder-design], [data-jumuah-builder-language], [data-jumuah-builder-title], [data-jumuah-builder-meta], [data-monthly-builder-design], [data-monthly-builder-month], [data-monthly-builder-year], [data-monthly-builder-language], [data-monthly-builder-title], [data-monthly-builder-iqamah], [data-monthly-builder-navigation], [data-calendar-builder-month], [data-calendar-builder-year], [data-calendar-builder-language], [data-calendar-builder-title], [data-calendar-builder-navigation], [data-duas-builder-design], [data-duas-builder-language], [data-duas-builder-category], [data-duas-builder-limit], [data-duas-builder-title], [data-duas-builder-source], [data-duas-builder-counter], [data-duas-builder-share], [data-duas-builder-audio], [data-announcement-builder-design], [data-announcement-builder-language], [data-announcement-builder-type], [data-announcement-builder-limit], [data-announcement-builder-title], [data-announcement-builder-date], [data-events-builder-design], [data-events-builder-language], [data-events-builder-limit], [data-events-builder-title]' ).forEach( function ( input ) {
 			input.addEventListener( 'input', update );
 			input.addEventListener( 'change', update );
 		} );
@@ -564,6 +665,20 @@
 		if ( monthlyCopy && monthlyOutput ) {
 			monthlyCopy.addEventListener( 'click', function () {
 				copyText( monthlyOutput.textContent, monthlyCopy );
+			} );
+		}
+
+		var calendarCopy = app.querySelector( '[data-copy-generated-calendar-shortcode]' );
+		if ( calendarCopy && calendarOutput ) {
+			calendarCopy.addEventListener( 'click', function () {
+				copyText( calendarOutput.textContent, calendarCopy );
+			} );
+		}
+
+		var duasCopy = app.querySelector( '[data-copy-generated-duas-shortcode]' );
+		if ( duasCopy && duasOutput ) {
+			duasCopy.addEventListener( 'click', function () {
+				copyText( duasOutput.textContent, duasCopy );
 			} );
 		}
 
@@ -665,6 +780,71 @@
 		}
 
 		return '[masjidos_monthly_prayer_times' + ( attrs.length ? ' ' + attrs.join( ' ' ) : '' ) + ']';
+	}
+
+	function generatedCalendarShortcode() {
+		var month = builderValue( '[data-calendar-builder-month]', '' );
+		var year = builderValue( '[data-calendar-builder-year]', '' );
+		var language = builderValue( '[data-calendar-builder-language]', 'en' );
+		var title = builderValue( '[data-calendar-builder-title]', '' );
+		var attrs = [];
+
+		if ( month ) {
+			attrs.push( 'month="' + month + '"' );
+		}
+		if ( year ) {
+			attrs.push( 'year="' + year + '"' );
+		}
+		if ( 'en' !== language ) {
+			attrs.push( 'language="' + language + '"' );
+		}
+		if ( title ) {
+			attrs.push( 'title="' + title.replace( /"/g, '&quot;' ) + '"' );
+		}
+		if ( ! builderChecked( '[data-calendar-builder-navigation]' ) ) {
+			attrs.push( 'navigation="no"' );
+		}
+
+		return '[masjidos_islamic_calendar' + ( attrs.length ? ' ' + attrs.join( ' ' ) : '' ) + ']';
+	}
+
+	function generatedDuasShortcode() {
+		var design = builderValue( '[data-duas-builder-design]', 'cards' );
+		var language = builderValue( '[data-duas-builder-language]', 'en' );
+		var category = builderValue( '[data-duas-builder-category]', 'all' );
+		var limit = builderValue( '[data-duas-builder-limit]', '4' );
+		var title = builderValue( '[data-duas-builder-title]', '' );
+		var attrs = [];
+
+		if ( 'cards' !== design ) {
+			attrs.push( 'design="' + design + '"' );
+		}
+		if ( 'en' !== language ) {
+			attrs.push( 'language="' + language + '"' );
+		}
+		if ( 'all' !== category ) {
+			attrs.push( 'category="' + category + '"' );
+		}
+		if ( limit && '4' !== limit ) {
+			attrs.push( 'limit="' + limit + '"' );
+		}
+		if ( title ) {
+			attrs.push( 'title="' + title.replace( /"/g, '&quot;' ) + '"' );
+		}
+		if ( ! builderChecked( '[data-duas-builder-source]' ) ) {
+			attrs.push( 'source="no"' );
+		}
+		if ( ! builderChecked( '[data-duas-builder-counter]' ) ) {
+			attrs.push( 'counter="no"' );
+		}
+		if ( ! builderChecked( '[data-duas-builder-share]' ) ) {
+			attrs.push( 'share="no"' );
+		}
+		if ( ! builderChecked( '[data-duas-builder-audio]' ) ) {
+			attrs.push( 'audio="no"' );
+		}
+
+		return '[masjidos_duas_azkar' + ( attrs.length ? ' ' + attrs.join( ' ' ) : '' ) + ']';
 	}
 
 	function generatedAnnouncementShortcode() {
@@ -772,7 +952,7 @@
 	}
 
 	function switchTab( tab, historyMode ) {
-		if ( [ 'dashboard', 'announcements', 'events', 'modules', 'settings', 'docs' ].indexOf( tab ) === -1 ) {
+		if ( [ 'dashboard', 'announcements', 'events', 'features', 'modules', 'settings', 'docs' ].indexOf( tab ) === -1 ) {
 			tab = 'dashboard';
 		}
 		state.activeTab = tab;
@@ -788,6 +968,7 @@
 				dashboard: __( 'Dashboard', 'masjidos' ),
 				announcements: __( 'Notices', 'masjidos' ),
 				events: __( 'Events', 'masjidos' ),
+				features: __( 'Features', 'masjidos' ),
 				modules: __( 'Modules', 'masjidos' ),
 				settings: __( 'Settings', 'masjidos' ),
 				docs: __( 'Docs', 'masjidos' )
@@ -849,6 +1030,7 @@
 			state.prayers = response.prayers || state.prayers;
 			state.nextPrayer = response.next_prayer || state.nextPrayer;
 			state.prayerMeta = response.prayer_meta || state.prayerMeta;
+			state.hijriDate = response.hijri_date || state.hijriDate;
 			state.dashboardAnnouncements = response.announcements || [];
 			state.dashboardEvents = response.events || [];
 			return Promise.all( [
@@ -867,15 +1049,7 @@
 		if ( ! el ) {
 			return;
 		}
-		try {
-			el.textContent = new Intl.DateTimeFormat( String( data.locale || 'en_US' ).replace( '_', '-' ) + '-u-ca-islamic', {
-				day: 'numeric',
-				month: 'long',
-				year: 'numeric'
-			} ).format( new Date() );
-		} catch ( e ) {
-			el.textContent = __( 'Available soon', 'masjidos' );
-		}
+		el.textContent = state.hijriDate && state.hijriDate.label ? state.hijriDate.label : __( 'Available soon', 'masjidos' );
 	}
 
 	function tickCountdown() {

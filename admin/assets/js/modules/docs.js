@@ -30,20 +30,26 @@
 				docTabButton( 'generators', __( 'Generators', 'masjidos' ), false ) +
 				docTabButton( 'prayer', __( 'Prayer', 'masjidos' ), false ) +
 				docTabButton( 'jumuah', __( 'Jumuah', 'masjidos' ), false ) +
+				docTabButton( 'calendar', __( 'Calendar', 'masjidos' ), false ) +
+				docTabButton( 'duas', __( 'Duas', 'masjidos' ), false ) +
 				docTabButton( 'notices', __( 'Notices', 'masjidos' ), false ) +
 				docTabButton( 'events', __( 'Events', 'masjidos' ), false ) +
+				docTabButton( 'education', __( 'Education', 'masjidos' ), false ) +
 				docTabButton( 'pro', 'Pro', false ) +
 				docTabButton( 'reference', __( 'Reference', 'masjidos' ), false ) +
 			'</div>' +
 			'<div class="itmms-doc-tab-panels">' +
-				docPanel( 'overview', true, pasteShortcodeSection() + jumuahDataSection() + checklistSection() + roadmapSection() ) +
+				docPanel( 'overview', true, pasteShortcodeSection() + featureDiscoverySection() + displayAndBlocksSection() + jumuahDataSection() + checklistSection() + roadmapSection() ) +
 				docPanel( 'generators', false, shortcodeBuilderHtml() ) +
 				docPanel( 'prayer', false, prayerDocsSection() ) +
 				docPanel( 'jumuah', false, jumuahDocsSection() ) +
+				docPanel( 'calendar', false, calendarDocsSection() ) +
+				docPanel( 'duas', false, duasDocsSection() ) +
 				docPanel( 'notices', false, announcementDocsSection() ) +
 				docPanel( 'events', false, eventDocsSection() ) +
+				docPanel( 'education', false, educationDocsSection() ) +
 				docPanel( 'pro', false, proDocsSection() ) +
-				docPanel( 'reference', false, prayerAttributesSection() + jumuahAttributesSection() + monthlyAttributesSection() + announcementAttributesSection() + eventAttributesSection() ) +
+				docPanel( 'reference', false, prayerAttributesSection() + jumuahAttributesSection() + monthlyAttributesSection() + calendarAttributesSection() + duasAttributesSection() + announcementAttributesSection() + eventAttributesSection() + khutbahArchiveAttributesSection() + quranVerseAttributesSection() + hadithAttributesSection() + allahNamesAttributesSection() + audioQuranAttributesSection() + tvDisplayReferenceSection() ) +
 			'</div>' +
 		'</div>';
 	}
@@ -64,6 +70,31 @@
 				pasteItem( __( 'Post or Article', 'masjidos' ), __( 'Posts > Add New, place the shortcode where the prayer widget should appear.', 'masjidos' ) ) +
 				pasteItem( __( 'Widget Area', 'masjidos' ), __( 'Appearance > Widgets, add a Shortcode block in a sidebar or footer area.', 'masjidos' ) ) +
 				pasteItem( 'Elementor', __( 'Drag the Shortcode widget into your layout and paste the shortcode there.', 'masjidos' ) ) +
+				pasteItem( __( 'Block Editor', 'masjidos' ), __( 'Search for MasjidOS blocks when you prefer a block instead of manually pasting a shortcode.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function featureDiscoverySection() {
+		return '<section class="itmms-docs-section itmms-docs-paste">' +
+			'<h3>' + esc( __( 'Fastest way to choose a widget', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-paste-grid">' +
+				pasteItem( __( 'Features Page', 'masjidos' ), __( 'Open MasjidOS > Features to browse every public widget, change options, copy the shortcode, and open a live preview.', 'masjidos' ) ) +
+				pasteItem( __( 'Live Preview', 'masjidos' ), __( 'Use the preview buttons to compare desktop and mobile layouts before publishing a shortcode.', 'masjidos' ) ) +
+				pasteItem( __( 'Shortcode Generators', 'masjidos' ), __( 'Use the Generators tab when you want a form-based shortcode builder with copy buttons.', 'masjidos' ) ) +
+				pasteItem( __( 'Pro-safe Designs', 'masjidos' ), __( 'Free designs render from this plugin. Pro design keys are documented as placeholders and are rendered only when a Pro plugin is active.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function displayAndBlocksSection() {
+		return '<section class="itmms-docs-section itmms-docs-paste">' +
+			'<h3>' + esc( __( 'Display modes and blocks', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-paste-grid">' +
+				pasteItem( __( 'TV Display', 'masjidos' ), __( 'Open /masjidos-display/ on the site to show a fullscreen mosque board with prayer times, Iqamah, Hijri date, Jumuah, and notices.', 'masjidos' ) ) +
+				pasteItem( __( 'TV Settings', 'masjidos' ), __( 'Go to Settings > TV Display to choose theme, logo, font size, and announcement rotation speed.', 'masjidos' ) ) +
+				pasteItem( __( 'Prayer Block', 'masjidos' ), __( 'In the block editor, add the MasjidOS Prayer Times block when you want visual controls instead of shortcode text.', 'masjidos' ) ) +
+				pasteItem( __( 'Calendar Block', 'masjidos' ), __( 'In the block editor, add the MasjidOS Islamic Calendar block for a Hijri + Gregorian calendar section.', 'masjidos' ) ) +
 			'</div>' +
 		'</section>';
 	}
@@ -94,6 +125,12 @@
 				__( 'Good for dedicated timetable pages', 'masjidos' ),
 				__( 'Visitors can switch month and year without reloading the page', 'masjidos' ),
 				__( 'Includes Current Month and timetable-only Print actions', 'masjidos' )
+			] ) +
+			docInfoCard( __( 'Calculation Method', 'masjidos' ), __( 'Choose a local calculation preset or Auto API from Settings > Calculation.', 'masjidos' ), [
+				__( 'Includes Karachi, MWL, ISNA, Egypt, Makkah, Gulf, Singapore, Tehran, and Jafari presets', 'masjidos' ),
+				__( 'Supports Auto API (Aladhan.com) integration for city-based automatic timing retrieval with robust offline fallback', 'masjidos' ),
+				__( 'Bangladesh often starts with Karachi + Hanafi', 'masjidos' ),
+				__( 'Use minute adjustments to match your official masjid timetable', 'masjidos' )
 			] ) +
 			docCard( __( 'Specific Month', 'masjidos' ), __( 'Show a fixed month and year timetable.', 'masjidos' ), '[masjidos_monthly_prayer_times month="6" year="2026"]', [
 				__( 'Useful for archive pages', 'masjidos' ),
@@ -126,6 +163,10 @@
 				__( 'Does not add Arabic beside the name', 'masjidos' ),
 				__( 'Works with classic and compact designs', 'masjidos' )
 			] ) +
+			docCard( __( 'Hide Hijri Date', 'masjidos' ), __( 'Use this when you only want the Gregorian date in the prayer widget header.', 'masjidos' ), '[masjidos_prayer_times hijri="no"]', [
+				__( 'Keeps the timezone visible', 'masjidos' ),
+				__( 'Hijri date can be adjusted from Settings > Calculation', 'masjidos' )
+			] ) +
 			docCard( __( 'Hide Qibla', 'masjidos' ), __( 'Use this when you want a compact prayer table only.', 'masjidos' ), '[masjidos_prayer_times qibla="no"]', [
 				__( 'Keeps next prayer countdown', 'masjidos' ),
 				__( 'Hides only the Qibla panel', 'masjidos' )
@@ -137,6 +178,56 @@
 			docCard( __( 'Hide Iqamah', 'masjidos' ), __( 'Use this when you only want calculated prayer times.', 'masjidos' ), '[masjidos_prayer_times iqamah="no"]', [
 				__( 'Keeps Azan/prayer time rows clean', 'masjidos' ),
 				__( 'Useful before Iqamah times are finalized', 'masjidos' )
+			] ) +
+		'</div>';
+	}
+
+	function calendarDocsSection() {
+		return '<div class="itmms-docs-grid">' +
+			docCard( __( 'Islamic Calendar', 'masjidos' ), __( 'Show a Hijri + Gregorian calendar with Islamic dates, holy days, and mosque events.', 'masjidos' ), '[masjidos_islamic_calendar]', [
+				__( 'Highlights today and important Islamic dates', 'masjidos' ),
+				__( 'Shows mosque events on matching days', 'masjidos' ),
+				__( 'Visitors can switch month and year without reloading the page', 'masjidos' ),
+				__( 'Uses the Hijri Date Adjustment from Settings > Calculation', 'masjidos' )
+			] ) +
+			docCard( __( 'Bangla Islamic Calendar', 'masjidos' ), __( 'Show calendar labels and Hijri month names in Bangla.', 'masjidos' ), '[masjidos_islamic_calendar language="bn"]', [
+				__( 'Good for Bangla mosque websites', 'masjidos' ),
+				__( 'Keeps event titles and descriptions exactly as you entered them', 'masjidos' )
+			] ) +
+			docCard( __( 'Specific Calendar Month', 'masjidos' ), __( 'Show a fixed Gregorian month while still displaying Hijri dates inside each day.', 'masjidos' ), '[masjidos_islamic_calendar month="7" year="2026"]', [
+				__( 'Month uses 1 to 12', 'masjidos' ),
+				__( 'Useful for Ramadan, Eid, or event archive pages', 'masjidos' )
+			] ) +
+			docCard( __( 'Calendar Without Navigation', 'masjidos' ), __( 'Use this when you want a fixed embedded month.', 'masjidos' ), '[masjidos_islamic_calendar navigation="no"]', [
+				__( 'Hides month and year controls', 'masjidos' ),
+				__( 'Still shows Hijri dates and event markers', 'masjidos' )
+			] ) +
+		'</div>';
+	}
+
+	function duasDocsSection() {
+		return '<div class="itmms-docs-grid">' +
+			docCard( __( 'Duas & Azkar Widget', 'masjidos' ), __( 'Show a curated set of daily duas and azkar on any public page.', 'masjidos' ), '[masjidos_duas_azkar]', [
+				__( 'Includes Arabic, transliteration, meaning, and source', 'masjidos' ),
+				__( 'No external API required', 'masjidos' ),
+				__( 'Good for homepages, sidebars, and learning pages', 'masjidos' )
+			] ) +
+			docCard( __( 'Morning Azkar', 'masjidos' ), __( 'Show only duas suitable for morning remembrance.', 'masjidos' ), '[masjidos_duas_azkar category="morning"]', [
+				__( 'Filters the built-in collection', 'masjidos' ),
+				__( 'Useful for daily rotation sections', 'masjidos' )
+			] ) +
+			docCard( __( 'Compact Duas', 'masjidos' ), __( 'Use a narrow layout for sidebars and mobile-first sections.', 'masjidos' ), '[masjidos_duas_azkar design="compact" limit="3"]', [
+				__( 'Hides transliteration to save space', 'masjidos' ),
+				__( 'Keeps Arabic and meaning visible', 'masjidos' )
+			] ) +
+			docCard( __( 'Bangla Duas', 'masjidos' ), __( 'Show widget labels and meanings in Bangla.', 'masjidos' ), '[masjidos_duas_azkar language="bn"]', [
+				__( 'Good for Bangla mosque websites', 'masjidos' ),
+				__( 'Arabic dua text remains unchanged', 'masjidos' )
+			] ) +
+			docCard( __( 'Duas Library', 'masjidos' ), __( 'Add your own duas from the native WordPress library screen.', 'masjidos' ), __( 'MasjidOS > Duas Library', 'masjidos' ), [
+				__( 'Publish a dua to include it in the public widget', 'masjidos' ),
+				__( 'Assign native Dua Categories such as morning, food, or travel', 'masjidos' ),
+				__( 'Use Select Audio to choose pronunciation audio from the Media Library', 'masjidos' )
 			] ) +
 		'</div>';
 	}
@@ -157,6 +248,14 @@
 			docCard( __( 'Urgent Notices Only', 'masjidos' ), __( 'Filter the widget to a single notice type.', 'masjidos' ), '[masjidos_announcements type="urgent"]', [
 				__( 'Accepted types: all, general, urgent, jumuah', 'masjidos' ),
 				__( 'Create and schedule notices from the Notices screen', 'masjidos' )
+			] ) +
+			docCard( __( 'Notice Banner', 'masjidos' ), __( 'Use a slim banner notice layout at page header or top.', 'masjidos' ), '[masjidos_announcements design="banner"]', [
+				__( 'Displays the highest priority notice as a slim strip banner', 'masjidos' ),
+				__( 'Golden style auto-applied during Ramadan', 'masjidos' )
+			] ) +
+			docCard( __( 'Popup Notice', 'masjidos' ), __( 'Show urgent announcements inside a dismissible popup window.', 'masjidos' ), '[masjidos_announcements design="popup"]', [
+				__( 'Presents notice inside a modal popup overlay', 'masjidos' ),
+				__( 'Saves dismissal status in session storage to avoid repeating', 'masjidos' )
 			] ) +
 			docCard( __( 'Hide Dates', 'masjidos' ), __( 'Show a cleaner list without start dates.', 'masjidos' ), '[masjidos_announcements show_date="no"]', [
 				__( 'Useful for evergreen notices', 'masjidos' ),
@@ -181,6 +280,11 @@
 			docCard( __( 'Bangla Jumuah', 'masjidos' ), __( 'Show the Jumuah widget labels in Bangla.', 'masjidos' ), '[masjidos_jumuah language="bn"]', [
 				__( 'Translates widget title and labels', 'masjidos' ),
 				__( 'Keeps your configured topic and khatib text unchanged', 'masjidos' )
+			] ) +
+			docCard( __( 'Khutbah Archive', 'masjidos' ), __( 'Show Jumuah khutbah archive list with search and date filters.', 'masjidos' ), '[masjidos_khutbah_archive]', [
+				__( 'Allows searching by topic, khatib name, or summary', 'masjidos' ),
+				__( 'Filter archive entries by specific date', 'masjidos' ),
+				__( 'Embed downloadable and playable audio recordings easily', 'masjidos' )
 			] ) +
 			docCard( __( 'Jumuah Without Meta', 'masjidos' ), __( 'Show only the public Jumuah session times and header.', 'masjidos' ), '[masjidos_jumuah meta="no"]', [
 				__( 'Hides khatib profile, topic, language, and location', 'masjidos' ),
@@ -214,10 +318,13 @@
 			'<div class="itmms-docs-checklist">' +
 				checkItem( __( 'Set Timezone', 'masjidos' ), __( 'For Bangladesh use Asia/Dhaka. Wrong timezone is the most common cause of wrong prayer times.', 'masjidos' ) ) +
 				checkItem( __( 'Set Coordinates', 'masjidos' ), __( 'Copy latitude and longitude from Google Maps for the exact masjid location.', 'masjidos' ) ) +
-				checkItem( __( 'Choose Method', 'masjidos' ), __( 'For Bangladesh, Karachi + Hanafi is a sensible default.', 'masjidos' ) ) +
+				checkItem( __( 'Choose Method', 'masjidos' ), __( 'Pick the method used by your local Islamic authority. For Bangladesh, Karachi + Hanafi is a sensible starting point.', 'masjidos' ) ) +
+				checkItem( __( 'Adjust Hijri Date', 'masjidos' ), __( 'Use Hijri Date Adjustment if your local moon-sighting calendar differs by one day.', 'masjidos' ) ) +
 				checkItem( __( 'Adjust Official Times', 'masjidos' ), __( 'Use Prayer Time Adjustments if the local committee timetable differs by a few minutes.', 'masjidos' ) ) +
 				checkItem( __( 'Set Iqamah Times', 'masjidos' ), __( 'Add jamaat start times for Fajr, Dhuhr, Asr, Maghrib, and Isha.', 'masjidos' ) ) +
 				checkItem( __( 'Set Jumuah Details', 'masjidos' ), __( 'Add sessions, topic, language, khatib profile, and notice from Settings > Jumuah Settings, then publish [masjidos_jumuah].', 'masjidos' ) ) +
+				checkItem( __( 'Try Features Preview', 'masjidos' ), __( 'Open MasjidOS > Features to preview widgets before adding them to a public page.', 'masjidos' ) ) +
+				checkItem( __( 'Open TV Display', 'masjidos' ), __( 'Visit /masjidos-display/ on your site if you need a fullscreen board for mosque TVs.', 'masjidos' ) ) +
 				checkItem( __( 'Publish Shortcode', 'masjidos' ), __( 'Add [masjidos_prayer_times] to the masjid homepage or a dedicated prayer times page.', 'masjidos' ) ) +
 			'</div>' +
 		'</section>';
@@ -234,6 +341,7 @@
 				docRow( 'meta', 'yes/no', 'yes', __( 'Shows or hides method, Asr, and timezone details.', 'masjidos' ) ) +
 				docRow( 'compact', 'yes/no', 'no', __( 'Legacy shortcut. Use design="compact" for new pages.', 'masjidos' ) ) +
 				docRow( 'iqamah', 'yes/no', 'yes', __( 'Shows or hides jamaat/Iqamah times.', 'masjidos' ) ) +
+				docRow( 'hijri', 'yes/no', 'yes', __( 'Shows or hides the Hijri date in the widget header.', 'masjidos' ) ) +
 			'</div>' +
 		'</section>';
 	}
@@ -266,6 +374,36 @@
 		'</section>';
 	}
 
+	function calendarAttributesSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'Islamic calendar attributes', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-docs-table">' +
+				docRow( 'month', '1-12', __( 'current', 'masjidos' ), __( 'Shows a specific Gregorian month with Hijri dates inside the grid.', 'masjidos' ) ) +
+				docRow( 'year', 'YYYY', __( 'current', 'masjidos' ), __( 'Shows a specific Gregorian year.', 'masjidos' ) ) +
+				docRow( 'language', 'en/bn/ar', 'en', __( 'Changes calendar labels, month names, and number formatting.', 'masjidos' ) ) +
+				docRow( 'title', __( 'Text', 'masjidos' ), __( 'Islamic Calendar', 'masjidos' ), __( 'Changes the calendar heading.', 'masjidos' ) ) +
+				docRow( 'navigation', 'yes/no', 'yes', __( 'Shows or hides reload-free calendar controls.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function duasAttributesSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'Duas & Azkar attributes', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-docs-table">' +
+				docRow( 'title', __( 'Text', 'masjidos' ), __( 'Duas & Azkar', 'masjidos' ), __( 'Changes the widget heading.', 'masjidos' ) ) +
+				docRow( 'language', 'en/bn/ar', 'en', __( 'Changes widget labels and meanings.', 'masjidos' ) ) +
+				docRow( 'category', 'all/daily/morning/evening/food/sleep/home/masjid/travel/rain/forgiveness/quran/protection', 'all', __( 'Filters the built-in dua collection.', 'masjidos' ) ) +
+				docRow( 'design', 'cards/compact', 'cards', __( 'Selects the free design preset.', 'masjidos' ) ) +
+				docRow( 'limit', '1-12', '4', __( 'Controls how many duas appear.', 'masjidos' ) ) +
+				docRow( 'source', 'yes/no', 'yes', __( 'Shows or hides source labels.', 'masjidos' ) ) +
+				docRow( 'counter', 'yes/no', 'yes', __( 'Shows or hides local recitation counters.', 'masjidos' ) ) +
+				docRow( 'share', 'yes/no', 'yes', __( 'Shows or hides share buttons.', 'masjidos' ) ) +
+				docRow( 'audio', 'yes/no', 'yes', __( 'Shows audio buttons when an item has an audio URL.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
 	function announcementAttributesSection() {
 		return '<section class="itmms-docs-section">' +
 			'<h3>' + esc( __( 'Announcement shortcode attributes', 'masjidos' ) ) + '</h3>' +
@@ -284,10 +422,23 @@
 		return '<section class="itmms-docs-section">' +
 			'<h3>' + esc( __( 'What is coming next', 'masjidos' ) ) + '</h3>' +
 			'<div class="itmms-docs-roadmap">' +
-				'<span>' + esc( __( 'Prayer times block/widget presets', 'masjidos' ) ) + '</span>' +
+				'<span>' + esc( __( 'More Gutenberg blocks', 'masjidos' ) ) + '</span>' +
+				'<span>' + esc( __( 'More TV display layouts', 'masjidos' ) ) + '</span>' +
 				'<span>' + esc( __( 'Jumuah design presets', 'masjidos' ) ) + '</span>' +
-				'<span>' + esc( __( 'Monthly prayer timetable', 'masjidos' ) ) + '</span>' +
-				'<span>' + esc( __( 'PDF export for notice boards', 'masjidos' ) ) + '</span>' +
+				'<span>' + esc( __( 'PDF export for monthly timetables', 'masjidos' ) ) + '</span>' +
+			'</div>' +
+		'</section>';
+	}
+
+	function tvDisplayReferenceSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'TV display URL options', 'masjidos' ) ) + '</h3>' +
+			'<p class="itmms-docs-note">' + esc( __( 'The TV Display is a URL, not a shortcode. Open it in a browser on your mosque screen.', 'masjidos' ) ) + '</p>' +
+			'<div class="itmms-docs-table">' +
+				docRow( '/masjidos-display/', __( 'URL', 'masjidos' ), __( 'default', 'masjidos' ), __( 'Fullscreen board using saved TV Display settings.', 'masjidos' ) ) +
+				docRow( 'theme', 'dark/light/green', 'dark', __( 'Optional URL override, for example /masjidos-display/?theme=light.', 'masjidos' ) ) +
+				docRow( 'lang', 'en/bn/ar', 'en', __( 'Optional URL override for display labels.', 'masjidos' ) ) +
+				docRow( 'font_size', 'small/normal/large/xlarge', 'normal', __( 'Optional URL override for large screens.', 'masjidos' ) ) +
 			'</div>' +
 		'</section>';
 	}
@@ -297,6 +448,16 @@
 			'<div class="itmms-doc-card-head"><h3>' + esc( title ) + '</h3><button type="button" class="itmms-copy-btn" data-copy-shortcode="' + esc( shortcode ) + '">' + esc( __( 'Copy', 'masjidos' ) ) + '</button></div>' +
 			'<p>' + esc( description ) + '</p>' +
 			'<code>' + esc( shortcode ) + '</code>' +
+			'<ul>' + bullets.map( function ( bullet ) {
+				return '<li>' + esc( bullet ) + '</li>';
+			} ).join( '' ) + '</ul>' +
+		'</article>';
+	}
+
+	function docInfoCard( title, description, bullets ) {
+		return '<article class="itmms-doc-card">' +
+			'<div class="itmms-doc-card-head"><h3>' + esc( title ) + '</h3></div>' +
+			'<p>' + esc( description ) + '</p>' +
 			'<ul>' + bullets.map( function ( bullet ) {
 				return '<li>' + esc( bullet ) + '</li>';
 			} ).join( '' ) + '</ul>' +
@@ -338,6 +499,36 @@
 				'<label class="itmms-builder-check"><input type="checkbox" data-monthly-builder-navigation checked><span>' + esc( __( 'Month navigation', 'masjidos' ) ) + '</span></label>' +
 			'</div>' +
 			'<div class="itmms-builder-output"><code data-generated-monthly-shortcode>[masjidos_monthly_prayer_times]</code></div>' +
+		'</section>' +
+		'<section class="itmms-docs-section itmms-shortcode-builder">' +
+			'<div class="itmms-builder-head"><div><h3>' + esc( __( 'Islamic Calendar Generator', 'masjidos' ) ) + '</h3><p>' + esc( __( 'Create a Hijri + Gregorian calendar shortcode with optional month controls.', 'masjidos' ) ) + '</p></div><button type="button" class="itmms-btn itmms-btn-primary" data-copy-generated-calendar-shortcode>' + esc( __( 'Copy Shortcode', 'masjidos' ) ) + '</button></div>' +
+			'<div class="itmms-builder-grid">' +
+				'<label><span>' + esc( __( 'Month', 'masjidos' ) ) + '</span><select data-calendar-builder-month><option value="">' + esc( __( 'Current month', 'masjidos' ) ) + '</option>' + monthOptionsHtml() + '</select></label>' +
+				'<label><span>' + esc( __( 'Year', 'masjidos' ) ) + '</span><input type="number" min="1900" max="2100" data-calendar-builder-year placeholder="' + esc( __( 'Current year', 'masjidos' ) ) + '"></label>' +
+				'<label><span>' + esc( __( 'Language', 'masjidos' ) ) + '</span><select data-calendar-builder-language><option value="en">' + esc( __( 'English', 'masjidos' ) ) + '</option><option value="bn">' + esc( __( 'Bangla', 'masjidos' ) ) + '</option><option value="ar">' + esc( __( 'Arabic', 'masjidos' ) ) + '</option></select></label>' +
+				'<label><span>' + esc( __( 'Title', 'masjidos' ) ) + '</span><input type="text" data-calendar-builder-title placeholder="' + esc( __( 'Optional custom title', 'masjidos' ) ) + '"></label>' +
+				'<label class="itmms-builder-check"><input type="checkbox" data-calendar-builder-navigation checked><span>' + esc( __( 'Month navigation', 'masjidos' ) ) + '</span></label>' +
+			'</div>' +
+			'<div class="itmms-builder-output"><code data-generated-calendar-shortcode>[masjidos_islamic_calendar]</code></div>' +
+		'</section>' +
+		'<section class="itmms-docs-section itmms-shortcode-builder">' +
+			'<div class="itmms-builder-head"><div><h3>' + esc( __( 'TV Display URL', 'masjidos' ) ) + '</h3><p>' + esc( __( 'Copy this URL for a fullscreen mosque TV or lobby display.', 'masjidos' ) ) + '</p></div><button type="button" class="itmms-btn itmms-btn-primary" data-copy-shortcode="/masjidos-display/">' + esc( __( 'Copy URL', 'masjidos' ) ) + '</button></div>' +
+			'<div class="itmms-builder-output"><code>/masjidos-display/</code></div>' +
+		'</section>' +
+		'<section class="itmms-docs-section itmms-shortcode-builder">' +
+			'<div class="itmms-builder-head"><div><h3>' + esc( __( 'Duas & Azkar Generator', 'masjidos' ) ) + '</h3><p>' + esc( __( 'Create a public duas and azkar widget shortcode.', 'masjidos' ) ) + '</p></div><button type="button" class="itmms-btn itmms-btn-primary" data-copy-generated-duas-shortcode>' + esc( __( 'Copy Shortcode', 'masjidos' ) ) + '</button></div>' +
+			'<div class="itmms-builder-grid">' +
+				'<label><span>' + esc( __( 'Design', 'masjidos' ) ) + '</span><select data-duas-builder-design><option value="cards">' + esc( __( 'Cards', 'masjidos' ) ) + '</option><option value="compact">' + esc( __( 'Compact', 'masjidos' ) ) + '</option></select></label>' +
+				'<label><span>' + esc( __( 'Language', 'masjidos' ) ) + '</span><select data-duas-builder-language><option value="en">' + esc( __( 'English', 'masjidos' ) ) + '</option><option value="bn">' + esc( __( 'Bangla', 'masjidos' ) ) + '</option><option value="ar">' + esc( __( 'Arabic', 'masjidos' ) ) + '</option></select></label>' +
+				'<label><span>' + esc( __( 'Category', 'masjidos' ) ) + '</span><select data-duas-builder-category><option value="all">' + esc( __( 'All', 'masjidos' ) ) + '</option><option value="daily">' + esc( __( 'Daily', 'masjidos' ) ) + '</option><option value="morning">' + esc( __( 'Morning', 'masjidos' ) ) + '</option><option value="evening">' + esc( __( 'Evening', 'masjidos' ) ) + '</option><option value="food">' + esc( __( 'Food', 'masjidos' ) ) + '</option><option value="sleep">' + esc( __( 'Sleep', 'masjidos' ) ) + '</option><option value="home">' + esc( __( 'Home', 'masjidos' ) ) + '</option><option value="masjid">' + esc( __( 'Masjid', 'masjidos' ) ) + '</option><option value="travel">' + esc( __( 'Travel', 'masjidos' ) ) + '</option><option value="rain">' + esc( __( 'Rain', 'masjidos' ) ) + '</option><option value="forgiveness">' + esc( __( 'Forgiveness', 'masjidos' ) ) + '</option><option value="quran">' + esc( __( 'Quranic', 'masjidos' ) ) + '</option><option value="protection">' + esc( __( 'Protection', 'masjidos' ) ) + '</option></select></label>' +
+				'<label><span>' + esc( __( 'Limit', 'masjidos' ) ) + '</span><input type="number" min="1" max="12" data-duas-builder-limit value="4"></label>' +
+				'<label><span>' + esc( __( 'Title', 'masjidos' ) ) + '</span><input type="text" data-duas-builder-title placeholder="' + esc( __( 'Optional custom title', 'masjidos' ) ) + '"></label>' +
+				'<label class="itmms-builder-check"><input type="checkbox" data-duas-builder-source checked><span>' + esc( __( 'Show Source', 'masjidos' ) ) + '</span></label>' +
+				'<label class="itmms-builder-check"><input type="checkbox" data-duas-builder-counter checked><span>' + esc( __( 'Show Counter', 'masjidos' ) ) + '</span></label>' +
+				'<label class="itmms-builder-check"><input type="checkbox" data-duas-builder-share checked><span>' + esc( __( 'Show Share Button', 'masjidos' ) ) + '</span></label>' +
+				'<label class="itmms-builder-check"><input type="checkbox" data-duas-builder-audio checked><span>' + esc( __( 'Show Audio Button', 'masjidos' ) ) + '</span></label>' +
+			'</div>' +
+			'<div class="itmms-builder-output"><code data-generated-duas-shortcode>[masjidos_duas_azkar]</code></div>' +
 		'</section>' +
 		'<section class="itmms-docs-section itmms-shortcode-builder">' +
 			'<div class="itmms-builder-head"><div><h3>' + esc( __( 'Notice Widget Generator', 'masjidos' ) ) + '</h3><p>' + esc( __( 'Create a public notice list or compact ticker from your active announcements.', 'masjidos' ) ) + '</p></div><button type="button" class="itmms-btn itmms-btn-primary" data-copy-generated-announcement-shortcode>' + esc( __( 'Copy Shortcode', 'masjidos' ) ) + '</button></div>' +
@@ -414,9 +605,12 @@
 		return '<div class="itmms-docs-grid">' +
 			docCard( __( 'Events List', 'masjidos' ), __( 'Show upcoming community gatherings, lectures, and special prayers.', 'masjidos' ), '[masjidos_events]', [
 				__( 'First create and schedule an event from MasjidOS > Events', 'masjidos' ),
-				__( 'Automatically hides past events based on their end time', 'masjidos' ),
-				__( 'Sorted chronologically by event start date', 'masjidos' ),
-				__( 'Displays location, date range, and descriptions', 'masjidos' )
+				__( 'Islamic holidays automatically calculated and merged using local Hijri engine', 'masjidos' ),
+				__( 'Recurring Jumuah automatically calculated and added dynamically', 'masjidos' ),
+				__( 'Includes Add to Calendar action (.ics files) supporting Google & Apple Calendar', 'masjidos' ),
+				__( 'Shows dynamic X days remaining reminder badges', 'masjidos' ),
+				__( 'Displays event featured image at card header side', 'masjidos' ),
+				__( 'Automatically hides past events based on their end time', 'masjidos' )
 			] ) +
 			docCard( __( 'Limit Events', 'masjidos' ), __( 'Limit the number of events displayed on the page.', 'masjidos' ), '[masjidos_events limit="3"]', [
 				__( 'Defaults to 5 events', 'masjidos' ),
@@ -437,6 +631,78 @@
 				docRow( 'design', 'list', 'list', __( 'Selects the layout style.', 'masjidos' ) ) +
 				docRow( 'language', 'en/bn/ar', 'en', __( 'Changes public widget labels.', 'masjidos' ) ) +
 				docRow( 'limit', '1-20', '5', __( 'Limits the number of events shown.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function khutbahArchiveAttributesSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'Khutbah Archive shortcode attributes', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-docs-table">' +
+				docRow( 'title', __( 'Text', 'masjidos' ), __( 'Jumuah Khutbah Archive', 'masjidos' ), __( 'Changes the archive heading.', 'masjidos' ) ) +
+				docRow( 'language', 'en/bn/ar', 'en', __( 'Changes public widget labels.', 'masjidos' ) ) +
+				docRow( 'limit', '1-100', '12', __( 'Limits the number of khutbahs shown.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function educationDocsSection() {
+		return '<div class="itmms-docs-grid">' +
+			docCard( __( 'Quran Verse', 'masjidos' ), __( 'Daily random verse from the Quran in Arabic, English, and Bangla.', 'masjidos' ), '[masjidos_quran_verse]', [
+				__( 'Refreshes every day automatically', 'masjidos' ),
+				__( 'Includes share button and Tafsir reference link', 'masjidos' )
+			] ) +
+			docCard( __( 'Hadith of Day', 'masjidos' ), __( 'Daily random Hadith from authentic collections.', 'masjidos' ), '[masjidos_hadith]', [
+				__( 'Refreshes every day automatically', 'masjidos' ),
+				__( 'Includes share button and source references', 'masjidos' )
+			] ) +
+			docCard( __( '99 Names of Allah', 'masjidos' ), __( 'Show 99 Names of Allah (Asmaul Husna) in a responsive grid.', 'masjidos' ), '[masjidos_allah_names]', [
+				__( 'Displays Arabic, transliteration, and meanings', 'masjidos' ),
+				__( 'Includes hover highlights and responsive structure', 'masjidos' )
+			] ) +
+			docCard( __( 'Audio Quran Player', 'masjidos' ), __( 'Audio player to stream beautiful recitations of Surahs.', 'masjidos' ), '[masjidos_audio_quran]', [
+				__( 'Stream high quality Surah recitations directly', 'masjidos' ),
+				__( 'Choose from a selector dropdown in public widgets', 'masjidos' )
+			] ) +
+		'</div>';
+	}
+
+	function quranVerseAttributesSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'Quran Verse shortcode attributes', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-docs-table">' +
+				docRow( 'title', __( 'Text', 'masjidos' ), __( 'Quran Verse of the Day', 'masjidos' ), __( 'Changes the widget heading.', 'masjidos' ) ) +
+				docRow( 'language', 'en/bn', 'en', __( 'Changes public widget translations.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function hadithAttributesSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'Hadith shortcode attributes', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-docs-table">' +
+				docRow( 'title', __( 'Text', 'masjidos' ), __( 'Hadith of the Day', 'masjidos' ), __( 'Changes the widget heading.', 'masjidos' ) ) +
+				docRow( 'language', 'en/bn', 'en', __( 'Changes public widget translations.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function allahNamesAttributesSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'Names of Allah shortcode attributes', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-docs-table">' +
+				docRow( 'title', __( 'Text', 'masjidos' ), __( '99 Names of Allah', 'masjidos' ), __( 'Changes the widget heading.', 'masjidos' ) ) +
+				docRow( 'language', 'en/bn', 'en', __( 'Changes translation meaning labels.', 'masjidos' ) ) +
+			'</div>' +
+		'</section>';
+	}
+
+	function audioQuranAttributesSection() {
+		return '<section class="itmms-docs-section">' +
+			'<h3>' + esc( __( 'Audio Quran shortcode attributes', 'masjidos' ) ) + '</h3>' +
+			'<div class="itmms-docs-table">' +
+				docRow( 'title', __( 'Text', 'masjidos' ), __( 'Audio Quran Player', 'masjidos' ), __( 'Changes the player heading.', 'masjidos' ) ) +
+				docRow( 'language', 'en/bn/ar', 'en', __( 'Changes player option labels.', 'masjidos' ) ) +
 			'</div>' +
 		'</section>';
 	}

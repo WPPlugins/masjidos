@@ -107,6 +107,31 @@
 	line-height: 1.4;
 }
 
+.itmms-public-prayer__dates,
+.itmms-public-monthly__header p {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+}
+
+.itmms-public-prayer__dates span,
+.itmms-public-monthly__header p span {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.itmms-public-prayer__dates span + span::before,
+.itmms-public-monthly__header p span + span::before {
+	content: "";
+	width: 4px;
+	height: 4px;
+	border-radius: 999px;
+	background: currentColor;
+	opacity: 0.55;
+}
+
 .itmms-public-prayer__next {
 	min-width: 196px;
 	padding: 13px 15px;
@@ -474,6 +499,14 @@
 	border: 1px solid rgba(26, 107, 90, 0.14);
 	border-radius: 8px;
 	background: #fff;
+	transition: all 0.2s ease-in-out;
+}
+
+.itmms-public-qibla:hover,
+.itmms-public-qibla:focus-visible {
+	border-color: var(--itmms-public-accent);
+	box-shadow: 0 4px 12px rgba(201, 168, 76, 0.15);
+	outline: none;
 }
 
 .itmms-public-qibla__compass {
@@ -503,6 +536,7 @@
 	border-radius: 99px;
 	background: var(--itmms-public-primary);
 	transform-origin: 50% 50%;
+	transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .itmms-public-qibla__compass span::before {
@@ -988,13 +1022,18 @@
 }
 
 .itmms-public-monthly__nav select {
-	padding: 0 28px 0 10px;
-	cursor: pointer;
+	display: inline-block !important;
+	padding: 0 28px 0 10px !important;
+	cursor: pointer !important;
+	-webkit-appearance: select !important;
+	-moz-appearance: select !important;
+	appearance: select !important;
 }
 
 .itmms-public-monthly__nav select option {
-	background: #fff;
-	color: var(--itmms-public-text);
+	display: block !important;
+	background: #fff !important;
+	color: var(--itmms-public-text) !important;
 }
 
 .itmms-public-monthly__nav button:hover,
@@ -1082,14 +1121,15 @@
 .itmms-public-monthly__scroll {
 	overflow-x: auto;
 	background: #fff;
+	-webkit-overflow-scrolling: touch;
 }
 
 .itmms-public-monthly__table {
 	width: 100%;
-	min-width: 0;
+	min-width: 100%;
 	border-collapse: collapse;
 	font-size: 13px;
-	table-layout: fixed;
+	table-layout: auto;
 }
 
 .itmms-public-monthly__table th,
@@ -1761,7 +1801,313 @@
 	}
 }
 
+.itmms-public-duas {
+	--itmms-duas-primary: #176654;
+	--itmms-duas-accent: #c59a2e;
+	--itmms-duas-text: #101828;
+	--itmms-duas-muted: #667085;
+	--itmms-duas-border: #e4e7ec;
+	width: 100%;
+	max-width: 900px;
+	margin: 24px auto;
+	color: var(--itmms-duas-text);
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	container: itmms-duas / inline-size;
+}
+
+.itmms-public-duas * {
+	box-sizing: border-box;
+}
+
+.itmms-public-duas--lang-bn {
+	font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Segoe UI", sans-serif;
+}
+
+.itmms-public-duas__header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 24px;
+	border-radius: 8px 8px 0 0;
+	background: #176654;
+	color: #fff;
+}
+
+.itmms-public-duas__header span,
+.itmms-public-duas__header h2 {
+	display: block;
+	margin: 0;
+}
+
+.itmms-public-duas__header span {
+	color: rgba(255, 255, 255, 0.76);
+	font-size: 11px;
+	font-weight: 900;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.itmms-public-duas__header h2 {
+	margin-top: 6px;
+	font-size: 28px;
+	line-height: 1.2;
+}
+
+.itmms-public-duas__header > b {
+	padding: 7px 11px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	border-radius: 99px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+.itmms-public-duas__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	padding: 16px;
+	border: 1px solid var(--itmms-duas-border);
+	border-top: 0;
+	border-radius: 0 0 8px 8px;
+	background: #f8faf9;
+}
+
+.itmms-public-duas__item {
+	display: grid;
+	gap: 12px;
+	padding: 18px;
+	border: 1px solid var(--itmms-duas-border);
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.itmms-public-duas__meta {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 11px;
+	border-bottom: 1px dashed rgba(102, 112, 133, 0.28);
+}
+
+.itmms-public-duas__meta > div {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+}
+
+.itmms-public-duas__meta span {
+	color: var(--itmms-duas-primary);
+	font-size: 13px;
+	font-weight: 900;
+	line-height: 1.3;
+}
+
+.itmms-public-duas__meta small {
+	color: var(--itmms-duas-muted);
+	font-size: 11px;
+	font-weight: 800;
+	line-height: 1.35;
+	text-align: end;
+}
+
+.itmms-public-duas__meta > b {
+	flex: 0 0 auto;
+	padding: 5px 8px;
+	border-radius: 99px;
+	background: #f7f0dd;
+	color: #8a650d;
+	font-size: 11px;
+	font-weight: 900;
+	white-space: nowrap;
+}
+
+.itmms-public-duas__arabic {
+	margin: 0;
+	color: #09251f;
+	font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+	font-size: 25px;
+	font-weight: 700;
+	line-height: 1.9;
+	text-align: right;
+}
+
+.itmms-public-duas__latin {
+	margin: 0;
+	color: var(--itmms-duas-muted);
+	font-size: 13px;
+	font-style: italic;
+	line-height: 1.6;
+}
+
+.itmms-public-duas__meaning {
+	margin: 0;
+	color: #344054;
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.itmms-public-duas__meaning b {
+	color: var(--itmms-duas-primary);
+}
+
+.itmms-public-duas__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding-top: 2px;
+}
+
+.itmms-public-duas__actions button {
+	min-height: 34px;
+	border: 1px solid rgba(23, 102, 84, 0.18);
+	border-radius: 7px;
+	background: #fff;
+	color: var(--itmms-duas-primary);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 900;
+	cursor: pointer;
+	transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.itmms-public-duas__actions button:hover,
+.itmms-public-duas__actions button:focus-visible {
+	border-color: rgba(23, 102, 84, 0.35);
+	background: #eef7f4;
+	transform: translateY(-1px);
+}
+
+.itmms-public-duas__actions button:disabled {
+	cursor: not-allowed;
+	opacity: 0.48;
+	transform: none;
+}
+
+.itmms-public-duas__counter {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 7px 0 11px;
+	background: #eff8f5 !important;
+}
+
+.itmms-public-duas__counter b {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	height: 24px;
+	padding: 0 7px;
+	border-radius: 999px;
+	background: var(--itmms-duas-primary);
+	color: #fff;
+	font-size: 12px;
+}
+
+.itmms-public-duas__iconbtn,
+.itmms-public-duas__share {
+	padding: 0 11px;
+}
+
+.itmms-public-duas__share {
+	margin-inline-start: auto;
+	background: #f9fafb !important;
+	color: #344054 !important;
+}
+
+.itmms-public-duas--compact {
+	max-width: 560px;
+}
+
+.itmms-public-duas--compact .itmms-public-duas__list {
+	grid-template-columns: 1fr;
+}
+
+.itmms-public-duas--compact .itmms-public-duas__item {
+	padding: 15px;
+}
+
+.itmms-public-duas--compact .itmms-public-duas__arabic {
+	font-size: 22px;
+	line-height: 1.75;
+}
+
+.itmms-public-duas--compact .itmms-public-duas__share {
+	margin-inline-start: 0;
+}
+
+@container itmms-duas (max-width: 680px) {
+	.itmms-public-duas__header {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.itmms-public-duas__list {
+		grid-template-columns: 1fr;
+	}
+}
+
+@container itmms-duas (max-width: 420px) {
+	.itmms-public-duas__header h2 {
+		font-size: 24px;
+	}
+
+	.itmms-public-duas__meta {
+		flex-direction: column;
+	}
+
+	.itmms-public-duas__meta small {
+		text-align: start;
+	}
+
+	.itmms-public-duas__meta > b {
+		align-self: flex-start;
+	}
+
+	.itmms-public-duas__arabic {
+		font-size: 22px;
+	}
+
+	.itmms-public-duas__actions {
+		align-items: stretch;
+	}
+
+	.itmms-public-duas__actions button,
+	.itmms-public-duas__counter {
+		flex: 1 1 auto;
+		justify-content: center;
+	}
+}
+
 @media print {
+	@page {
+		size: landscape;
+		margin: 10mm;
+	}
+
+	body.itmms-printing-monthly {
+		margin: 0 !important;
+		padding: 0 !important;
+		background: #fff !important;
+	}
+
+	body.itmms-printing-monthly #wpadminbar,
+	body.itmms-printing-monthly header,
+	body.itmms-printing-monthly footer,
+	body.itmms-printing-monthly aside,
+	body.itmms-printing-monthly .sidebar,
+	body.itmms-printing-monthly #header,
+	body.itmms-printing-monthly #footer,
+	body.itmms-printing-monthly #sidebar {
+		display: none !important;
+	}
+
 	body.itmms-printing-monthly * {
 		visibility: hidden !important;
 	}
@@ -1953,4 +2299,913 @@
 	.itmms-public-monthly__card > div {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+}
+
+/* ==========================================================================
+   9. ISLAMIC DUAL CALENDAR STYLES
+   ========================================================================== */
+.itmms-public-calendar {
+	--itmms-cal-primary: #1a6b5a;
+	--itmms-cal-primary-dark: #134e42;
+	--itmms-cal-accent: #c9a84c;
+	--itmms-cal-bg: #f7f8f6;
+	--itmms-cal-surface: #ffffff;
+	--itmms-cal-border: #e4e7ec;
+	--itmms-cal-text: #111827;
+	--itmms-cal-muted: #667085;
+	--itmms-cal-holiday-bg: rgba(201, 168, 76, 0.08);
+	--itmms-cal-holiday-border: rgba(201, 168, 76, 0.4);
+	--itmms-cal-today-bg: rgba(26, 107, 90, 0.06);
+	--itmms-cal-today-border: rgba(26, 107, 90, 0.4);
+
+	width: 100%;
+	max-width: 1080px;
+	margin: 24px auto;
+	overflow: hidden;
+	border: 1px solid var(--itmms-cal-border);
+	border-radius: 8px;
+	background: var(--itmms-cal-surface);
+	box-shadow: 0 8px 30px rgba(16, 24, 40, 0.08);
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.itmms-public-calendar__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 14px;
+	padding: 16px 20px;
+	background: linear-gradient(135deg, var(--itmms-cal-primary-dark), var(--itmms-cal-primary));
+	color: #fff;
+	flex-wrap: wrap;
+}
+
+.itmms-public-calendar__header > div:first-child {
+	flex: 1;
+	min-width: 0;
+}
+
+
+.itmms-public-calendar__header h2 {
+	margin: 0 0 5px 0;
+	font-size: 19px;
+	font-weight: 800;
+	line-height: 1.2;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.itmms-public-calendar__header p {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 600;
+	opacity: 0.85;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	flex-wrap: wrap;
+}
+
+.itmms-public-calendar__dot-sep {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.6);
+	display: inline-block;
+}
+
+.itmms-public-calendar__nav {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	flex: 0 0 auto;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	max-width: 100%;
+}
+
+.itmms-public-calendar__nav select {
+	height: 34px;
+	padding: 0 8px;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.28);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	min-width: 90px;
+	max-width: 140px;
+	font-family: inherit;
+}
+
+.itmms-public-calendar__nav select option {
+	background: #134e42;
+	color: #fff;
+}
+
+.itmms-public-calendar__nav button {
+	display: inline-grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	flex: 0 0 34px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	font: inherit;
+	font-size: 22px;
+	font-weight: 800;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.itmms-public-calendar__nav button:hover,
+.itmms-public-calendar__nav button:focus-visible {
+	border-color: rgba(255, 255, 255, 0.62);
+	background: rgba(255, 255, 255, 0.18);
+	outline: none;
+}
+
+.itmms-public-calendar__nav .itmms-public-calendar__current {
+	width: auto;
+	padding: 0 12px;
+	font-size: 11px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+.itmms-public-calendar__nav button:disabled {
+	opacity: 0.48;
+	cursor: default;
+}
+
+.itmms-public-calendar__weekdays {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	border-bottom: 1px solid var(--itmms-cal-border);
+	background: var(--itmms-cal-bg);
+}
+
+.itmms-public-calendar__weekday-label {
+	padding: 12px 6px;
+	text-align: center;
+	font-size: 11px;
+	font-weight: 900;
+	color: var(--itmms-cal-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.itmms-public-calendar__days-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	background: var(--itmms-cal-border);
+	gap: 1px;
+}
+
+.itmms-public-calendar__cell {
+	background: var(--itmms-cal-surface);
+	min-height: 110px;
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	position: relative;
+	transition: background-color 0.2s ease;
+}
+
+.itmms-public-calendar__cell:hover {
+	background: #fafbfc;
+}
+
+.itmms-public-calendar__cell.is-outside-month {
+	background: #f8fafc;
+	opacity: 0.55;
+}
+
+.itmms-public-calendar__cell.is-today {
+	background: var(--itmms-cal-today-bg);
+}
+
+.itmms-public-calendar__cell.is-today .itmms-public-calendar__gregorian-num {
+	background: var(--itmms-cal-primary);
+	color: #fff;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-left: -6px;
+	margin-top: -3px;
+	font-weight: 800;
+}
+
+.itmms-public-calendar__cell.is-holy-day {
+	background: var(--itmms-cal-holiday-bg);
+	border: 1px solid var(--itmms-cal-holiday-border) !important;
+}
+
+.itmms-public-calendar__cell-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	width: 100%;
+}
+
+.itmms-public-calendar__gregorian-num {
+	font-size: 16px;
+	font-weight: 800;
+	color: var(--itmms-cal-text);
+}
+
+.itmms-public-calendar__hijri-num {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--itmms-cal-accent);
+}
+
+.itmms-public-calendar__cell-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	margin-top: 8px;
+	gap: 4px;
+	min-height: 0;
+	width: 100%;
+	overflow: hidden;
+}
+
+.itmms-public-calendar__holy-label {
+	font-size: 9px;
+	font-weight: 800;
+	color: #fff;
+	background: var(--itmms-cal-accent);
+	padding: 2px 4px;
+	border-radius: 3px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	width: 100%;
+}
+
+.itmms-public-calendar__events-list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 100%;
+}
+
+.itmms-public-calendar__event-item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	background: #f1f5f9;
+	padding: 2px 5px;
+	border-radius: 4px;
+	font-size: 10px;
+	font-weight: 700;
+	color: #334155;
+	width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.itmms-public-calendar__event-dot {
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--itmms-cal-primary);
+	flex-shrink: 0;
+}
+
+.itmms-public-calendar__mobile-event-dots {
+	display: none;
+}
+
+.itmms-public-calendar__mobile-events-drawer {
+	border-top: 1px solid var(--itmms-cal-border);
+	padding: 16px;
+	background: #f8fafc;
+}
+
+.itmms-public-calendar__mobile-events-drawer h4 {
+	margin: 0 0 10px 0;
+	font-size: 14px;
+	font-weight: 800;
+	color: var(--itmms-cal-primary-dark);
+}
+
+.itmms-public-calendar__drawer-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.itmms-public-calendar__drawer-item {
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #fff;
+	border: 1px solid var(--itmms-cal-border);
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--itmms-cal-text);
+}
+
+.itmms-public-calendar__drawer-item.is-holiday {
+	background: var(--itmms-cal-holiday-bg);
+	border-color: var(--itmms-cal-holiday-border);
+	color: #936e05;
+}
+
+.itmms-public-calendar__drawer-item.is-empty {
+	text-align: center;
+	color: var(--itmms-cal-muted);
+	font-style: italic;
+	font-weight: 500;
+}
+
+.itmms-public-calendar.is-loading > :not(.itmms-public-calendar__header) {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+@container itmms-monthly (max-width: 640px) {
+	.itmms-public-calendar__header {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.itmms-public-calendar__nav {
+		grid-template-columns: 36px minmax(0, 1fr) 82px 36px;
+		width: 100%;
+	}
+
+	.itmms-public-calendar__nav .itmms-public-calendar__current {
+		grid-column: 1 / 5;
+		width: 100%;
+		margin-top: 4px;
+	}
+
+	.itmms-public-calendar__cell {
+		min-height: 54px;
+		padding: 6px;
+		align-items: center;
+		justify-content: flex-start;
+		cursor: pointer;
+	}
+
+	.itmms-public-calendar__cell-body {
+		justify-content: center;
+		margin-top: 4px;
+	}
+
+	.itmms-public-calendar__holy-label,
+	.itmms-public-calendar__events-list {
+		display: none;
+	}
+
+	.itmms-public-calendar__mobile-event-dots {
+		display: flex;
+		gap: 3px;
+		justify-content: center;
+		align-items: center;
+		margin-top: 2px;
+		flex-wrap: wrap;
+	}
+
+	.itmms-public-calendar__mobile-event-dot {
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--itmms-cal-primary);
+		display: inline-block;
+	}
+
+	.itmms-public-calendar__cell.is-selected {
+		box-shadow: inset 0 0 0 2px var(--itmms-cal-primary);
+		background: #f0fdf4;
+	}
+}
+
+/* ==========================================================================
+   EVENTS & KHUTBAH ARCHIVE EXTENSIONS
+   ========================================================================== */
+
+/* ── Featured Image & Card Layout ────────────────────────────────────── */
+.itmms-public-events__item--has-thumb {
+	display: grid;
+	grid-template-columns: 140px 1fr;
+	gap: 16px;
+	align-items: start;
+}
+
+.itmms-public-events__thumb {
+	width: 140px;
+	height: 120px;
+	border-radius: 6px;
+	overflow: hidden;
+	background: #f6f7f9;
+}
+
+.itmms-public-events__thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ── Reminder & Status Badges ────────────────────────────────────────── */
+.itmms-public-events__item-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.itmms-public-events__reminder-badge {
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	padding: 2px 8px;
+	border-radius: 12px;
+	background: rgba(26, 107, 90, 0.1);
+	color: #1a6b5a;
+}
+
+/* ── iCal Actions ────────────────────────────────────────────────────── */
+.itmms-public-events__actions {
+	margin-top: 10px;
+}
+
+.itmms-public-events__ical-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	background: #f6f7f9;
+	border: 1px solid #e4e7ec;
+	border-radius: 6px;
+	color: #667085;
+	font-size: 11px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s;
+}
+
+.itmms-public-events__ical-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.itmms-public-events__ical-btn:hover {
+	background: #1a6b5a;
+	border-color: #1a6b5a;
+	color: #ffffff;
+}
+
+/* ── Khutbah Archive Widget ──────────────────────────────────────────── */
+.itmms-public-archive {
+	background: #ffffff;
+	border: 1px solid #e4e7ec;
+	border-radius: 10px;
+	padding: 24px;
+}
+
+.itmms-public-archive__header h2 {
+	margin: 0 0 16px 0;
+	font-size: 20px;
+	font-weight: 800;
+	color: #111827;
+}
+
+.itmms-public-archive__form {
+	margin-bottom: 20px;
+}
+
+.itmms-public-archive__search-group {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 10px;
+}
+
+.itmms-public-archive__search-group input[type="text"] {
+	height: 40px;
+	padding: 0 12px;
+	border: 1px solid #e4e7ec;
+	border-radius: 6px;
+	font-size: 13px;
+	background: #f9fafb;
+}
+
+.itmms-public-archive__search-group input[type="date"] {
+	height: 40px;
+	padding: 0 8px;
+	border: 1px solid #e4e7ec;
+	border-radius: 6px;
+	font-size: 13px;
+	background: #f9fafb;
+}
+
+.itmms-public-archive__list {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.itmms-public-archive__item {
+	background: #f9fafb;
+	border: 1px solid #e4e7ec;
+	border-radius: 8px;
+	padding: 16px;
+}
+
+.itmms-public-archive__meta-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.itmms-public-archive__meta-top time {
+	font-size: 12px;
+	color: #667085;
+	font-weight: 600;
+}
+
+.itmms-public-archive__lang-badge {
+	font-size: 9px;
+	font-weight: 700;
+	text-transform: uppercase;
+	padding: 2px 6px;
+	background: #e4e7ec;
+	border-radius: 4px;
+	color: #475467;
+}
+
+.itmms-public-archive__item h3 {
+	margin: 0 0 8px 0;
+	font-size: 15px;
+	font-weight: 750;
+	color: #111827;
+}
+
+.itmms-public-archive__khatib-info {
+	font-size: 13px;
+	color: #475467;
+	margin-bottom: 8px;
+}
+
+.itmms-public-archive__summary {
+	font-size: 13px;
+	color: #667085;
+	line-height: 1.5;
+	margin-bottom: 12px;
+}
+
+.itmms-public-archive__audio-player {
+	margin-top: 10px;
+}
+
+.itmms-public-archive__audio-player audio {
+	width: 100%;
+}
+
+@media (max-width: 600px) {
+	.itmms-public-events__item--has-thumb {
+		grid-template-columns: 1fr;
+	}
+
+	.itmms-public-events__thumb {
+		width: 100%;
+		height: 180px;
+	}
+
+	.itmms-public-archive__search-group {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ==========================================================================
+   ANNOUNCEMENTS EXTENSIONS (BANNER, POPUP, RAMADAN GOLD)
+   ========================================================================== */
+
+/* ── Banner Style ────────────────────────────────────────────────────── */
+.itmms-public-announcements--banner {
+	background: #1a6b5a;
+	color: #ffffff;
+	padding: 12px 20px;
+	border-radius: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: 550;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.itmms-public-announcements--banner.is-ramadan {
+	background: linear-gradient(135deg, #d4af37, #aa7c11);
+	color: #111827;
+}
+
+.itmms-public-announcements__banner-content {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.itmms-public-announcements__ramadan-icon {
+	font-size: 18px;
+}
+
+/* ── Popup Style (Modal Notice) ──────────────────────────────────────── */
+.itmms-public-popup-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.6);
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	backdrop-filter: blur(4px);
+}
+
+.itmms-public-popup-content {
+	background: #ffffff;
+	padding: 32px 28px;
+	border-radius: 12px;
+	max-width: 500px;
+	width: 100%;
+	position: relative;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+	animation: itmmsPopupFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes itmmsPopupFadeIn {
+	from { transform: scale(0.95); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+
+.itmms-public-popup-content.is-ramadan {
+	border: 3px solid #d4af37;
+	box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+}
+
+.itmms-public-popup-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: #f3f4f6;
+	border: none;
+	color: #6b7280;
+	font-size: 18px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background 0.15s, color 0.15s;
+}
+
+.itmms-public-popup-close:hover {
+	background: #e5e7eb;
+	color: #111827;
+}
+
+.itmms-public-popup-ramadan-badge {
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: #aa7c11;
+	background: rgba(212, 175, 55, 0.1);
+	padding: 4px 10px;
+	border-radius: 12px;
+	margin-bottom: 12px;
+}
+
+.itmms-public-popup-content h2 {
+	margin: 0 0 12px 0;
+	font-size: 22px;
+	font-weight: 850;
+	color: #111827;
+}
+
+.itmms-public-popup-body {
+	font-size: 14px;
+	color: #4b5563;
+	line-height: 1.6;
+}
+
+/* ── Ramadan Gold Ticker Style ───────────────────────────────────────── */
+.itmms-public-announcements--ticker.is-ramadan {
+	background: linear-gradient(135deg, #d4af37, #aa7c11);
+	border: 1px solid #aa7c11;
+}
+
+.itmms-public-announcements--ticker.is-ramadan .itmms-public-announcements__ticker-label {
+	background: #111827;
+	color: #d4af37;
+	font-weight: 800;
+}
+
+.itmms-public-announcements--ticker.is-ramadan .itmms-public-announcements__ticker-label button {
+	color: #d4af37;
+}
+
+.itmms-public-announcements--ticker.is-ramadan .itmms-public-announcements__ticker-group span {
+	color: #111827;
+	font-weight: 650;
+}
+
+.itmms-public-announcements--ticker.is-ramadan .itmms-public-announcements__ticker-group span b {
+	color: #000000;
+}
+
+/* ==========================================================================
+   EDUCATION & CONTENT MODULE STYLES (QURAN, HADITH, NAMES, AUDIO)
+   ========================================================================== */
+
+/* ── Quran Verse & Hadith Widget ──────────────────────────────────────── */
+.itmms-public-verse, .itmms-public-hadith {
+	background: linear-gradient(135deg, #ffffff, #f9fafb);
+	border: 1px solid #e4e7ec;
+	border-radius: 10px;
+	padding: 24px;
+	box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+	margin-bottom: 20px;
+}
+
+.itmms-public-verse__header h2, .itmms-public-hadith__header h2 {
+	margin: 0 0 16px 0;
+	font-size: 18px;
+	font-weight: 800;
+	color: #111827;
+	border-bottom: 2px solid #f3f4f6;
+	padding-bottom: 10px;
+}
+
+.itmms-public-verse__arabic, .itmms-public-hadith__arabic {
+	font-family: "Amiri", "Scheherazade", serif;
+	font-size: 26px;
+	line-height: 1.8;
+	text-align: right;
+	color: #1a6b5a;
+	margin-bottom: 16px;
+	direction: rtl;
+}
+
+.itmms-public-verse__translation, .itmms-public-hadith__translation {
+	font-size: 14px;
+	line-height: 1.6;
+	color: #4b5563;
+	margin-bottom: 16px;
+}
+
+.itmms-public-verse__ref, .itmms-public-hadith__ref {
+	font-size: 12px;
+	color: #9ca3af;
+	font-weight: 600;
+	margin-bottom: 16px;
+}
+
+.itmms-public-verse__actions, .itmms-public-hadith__actions {
+	display: flex;
+	gap: 10px;
+}
+
+/* ── 99 Names of Allah Grid ──────────────────────────────────────────── */
+.itmms-public-names {
+	background: #ffffff;
+	border: 1px solid #e4e7ec;
+	border-radius: 10px;
+	padding: 24px;
+	margin-bottom: 20px;
+}
+
+.itmms-public-names__header h2 {
+	margin: 0 0 20px 0;
+	font-size: 18px;
+	font-weight: 800;
+	color: #111827;
+}
+
+.itmms-public-names__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 16px;
+}
+
+.itmms-public-names__item {
+	background: #f9fafb;
+	border: 1px solid #e4e7ec;
+	border-radius: 8px;
+	padding: 16px;
+	text-align: center;
+	position: relative;
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.itmms-public-names__item:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+	border-color: #aa7c11;
+}
+
+.itmms-public-names__number {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	font-size: 10px;
+	font-weight: 700;
+	color: #9ca3af;
+	background: #e5e7eb;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.itmms-public-names__arabic {
+	font-family: "Amiri", serif;
+	font-size: 24px;
+	color: #aa7c11;
+	margin-bottom: 8px;
+	margin-top: 10px;
+}
+
+.itmms-public-names__trans {
+	font-size: 13px;
+	font-weight: 700;
+	color: #111827;
+	margin-bottom: 4px;
+}
+
+.itmms-public-names__meaning {
+	font-size: 12px;
+	color: #6b7280;
+}
+
+/* ── Audio Quran Player ──────────────────────────────────────────────── */
+.itmms-public-audio-quran {
+	background: #ffffff;
+	border: 1px solid #e4e7ec;
+	border-radius: 10px;
+	padding: 24px;
+	margin-bottom: 20px;
+}
+
+.itmms-public-audio-quran__header h2 {
+	margin: 0 0 20px 0;
+	font-size: 18px;
+	font-weight: 800;
+	color: #111827;
+}
+
+.itmms-public-audio-quran__player-container {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	align-items: center;
+}
+
+.itmms-public-audio-quran__selector {
+	width: 100%;
+}
+
+.itmms-public-audio-quran__selector select {
+	width: 100%;
+	height: 42px;
+	border: 1px solid #e4e7ec;
+	border-radius: 6px;
+	padding: 0 12px;
+	font-size: 14px;
+	background: #f9fafb;
+}
+
+.itmms-public-audio-quran__audio-element {
+	width: 100%;
+}
+
+.itmms-public-audio-quran__audio-element audio {
+	width: 100%;
 }

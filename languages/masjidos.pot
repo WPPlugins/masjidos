@@ -2,38 +2,77 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MasjidOS 1.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/masjidos/\n"
-"POT-Creation-Date: 2026-06-29T02:27:09.673Z\n"
+"POT-Creation-Date: 2026-07-14T03:16:42.684Z\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: masjidos\n"
 
+#: admin/assets/js/block-editor.js:235
+msgid "[Renders live dual calendar on frontend]"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:147
+msgid "[Renders live widget on frontend]"
+msgstr ""
+
 #. translators: %d: Number of currently active notices.
-#: public/class-itmms-public.php:749
+#: public/class-itmms-public.php:937
 msgid "%d active notices"
 msgstr ""
 
-#: public/templates/events.php:22
+#. translators: %d: number of days remaining
+#: public/templates/events.php:18
+msgid "%d days left"
+msgstr ""
+
+#. translators: %d: Number of active public events.
+#: public/templates/events.php:32
 msgid "%d events"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:177
+#. translators: %s: Formatted Hijri date.
+#: includes/class-itmms-hijri.php:35
+msgid "%s adjusted"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:236
 msgid "%s Iqamah"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:173
+#: admin/assets/js/modules/settings.js:232
 msgid "%s offset"
 msgstr ""
 
-#: public/class-itmms-public.php:747
+#: public/class-itmms-public.php:935
 msgid "1 active notice"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:176
+#: public/templates/events.php:19
+msgid "1 day left"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:659 admin/assets/js/modules/docs.js:694 admin/assets/js/modules/features.js:196 public/class-itmms-public.php:1571
+msgid "99 Names of Allah"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:185
+msgid "A daily Hadith from authentic collections in Arabic with English or Bangla meanings and sharing buttons."
+msgstr ""
+
+#: admin/assets/js/modules/features.js:173
+msgid "A daily verse from the Holy Quran in Arabic with English or Bangla meanings and dynamic Tafsir references."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:275
 msgid "A narrow Jumuah card for sidebars, footers, or mobile-first layouts."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:158
+#: includes/class-itmms-duas-azkar.php:222 includes/class-itmms-duas-azkar.php:240 includes/class-itmms-duas-azkar.php:294
+msgid "Abu Dawud and Tirmidhi"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:249
 msgid "Accepted types: all, general, urgent, jumuah"
 msgstr ""
 
@@ -61,7 +100,7 @@ msgstr ""
 msgid "Active Notices"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:221
+#: admin/assets/js/modules/docs.js:328
 msgid "Add [masjidos_prayer_times] to the masjid homepage or a dedicated prayer times page."
 msgstr ""
 
@@ -73,15 +112,31 @@ msgstr ""
 msgid "Add event details, schedule, or prerequisites..."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:219
+#: admin/assets/js/modules/docs.js:324
 msgid "Add jamaat start times for Fajr, Dhuhr, Asr, Maghrib, and Isha."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:76
+#: admin/assets/js/modules/docs.js:107
 msgid "Add khatib name, short bio, and use Select Photo to choose an image from WordPress Media Library."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:220
+#: includes/class-itmms-education.php:63
+msgid "Add New Category"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:51
+msgid "Add New Dua"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:81
+msgid "Add New Dua Category"
+msgstr ""
+
+#: includes/class-itmms-education.php:25
+msgid "Add New Islamic Article"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:325
 msgid "Add sessions, topic, language, khatib profile, and notice from Settings > Jumuah Settings, then publish [masjidos_jumuah]."
 msgstr ""
 
@@ -89,55 +144,151 @@ msgstr ""
 msgid "Add the useful details visitors need."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:263
+#: public/templates/events.php:16
+msgid "Add to Calendar"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:227
+msgid "Add your own duas from the native WordPress library screen."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:371
 msgid "Adds Iqamah columns beside prayer times."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:218
+#: admin/assets/js/modules/docs.js:322
+msgid "Adjust Hijri Date"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:323
 msgid "Adjust Official Times"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:96
+#: admin/assets/js/modules/settings.js:131
 msgid "Adjustments"
 msgstr ""
 
-#: admin/assets/js/app.js:79
+#: admin/assets/js/app.js:84
 msgid "Administrator"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:348
+#: includes/class-itmms-duas-azkar.php:229 includes/class-itmms-duas-azkar.php:231
+msgid "After eating"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:265 includes/class-itmms-duas-azkar.php:267
+msgid "After waking up"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87 public/templates/duas-azkar.php:16
+msgid "All"
+msgstr ""
+
+#: includes/class-itmms-education.php:29
+msgid "All Articles"
+msgstr ""
+
+#: includes/class-itmms-education.php:58
+msgid "All Categories"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:78
+msgid "All Dua Categories"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:296
+msgid "All Features"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:539
 msgid "All notices"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:271
+#: includes/class-itmms-duas-azkar.php:236 includes/class-itmms-duas-azkar.php:238
+msgid "All praise is for Allah who fed me this and provided it for me."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:272 includes/class-itmms-duas-azkar.php:274
+msgid "All praise is for Allah who gave us life after causing us to die, and to Him is the resurrection."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:200
+msgid "Allah is sufficient for us, and He is the best disposer of affairs."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:285
+msgid "Allows searching by topic, khatib name, or summary"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:209
+msgid "An embedded HTML5 audio player allowing visitors to listen to beautiful recitations of Surahs."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:122
+msgid "Announcement Scroll Speed"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:409
 msgid "Announcement shortcode attributes"
 msgstr ""
 
-#: admin/assets/js/modules/announcements.js:30 includes/class-itmms-settings.php:139
+#: admin/assets/js/modules/announcements.js:30 includes/class-itmms-settings.php:152
 msgid "Announcements"
 msgstr ""
 
-#: public/class-itmms-public.php:196
+#: public/class-itmms-public.php:370
 msgid "Announcements are disabled"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:65
+#: admin/assets/js/modules/docs.js:71
 msgid "Appearance > Widgets, add a Shortcode block in a sidebar or footer area."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:372
+#: admin/assets/js/modules/docs.js:563
 msgid "April"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:311 admin/assets/js/modules/docs.js:323 admin/assets/js/modules/docs.js:335 admin/assets/js/modules/docs.js:347 admin/assets/js/modules/docs.js:359
+#: admin/assets/js/block-editor.js:202 admin/assets/js/block-editor.js:98 admin/assets/js/modules/docs.js:472 admin/assets/js/modules/docs.js:484 admin/assets/js/modules/docs.js:496 admin/assets/js/modules/docs.js:508 admin/assets/js/modules/docs.js:522 admin/assets/js/modules/docs.js:538 admin/assets/js/modules/docs.js:550 admin/assets/js/modules/features.js:23
 msgid "Arabic"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:144 admin/assets/js/modules/dashboard.js:38 admin/assets/js/modules/dashboard.js:62 admin/assets/js/modules/settings.js:67 admin/assets/js/modules/settings.js:75 public/class-itmms-public.php:568
+#: admin/assets/js/modules/docs.js:225
+msgid "Arabic dua text remains unchanged"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:259
+msgid "Arabic Meaning"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:255
+msgid "Arabic Text"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:254
+msgid "Arabic Title"
+msgstr ""
+
+#: includes/class-itmms-education.php:90
+msgid "Articles related to Islamic creed."
+msgstr ""
+
+#: includes/class-itmms-education.php:91
+msgid "Articles related to Islamic jurisprudence."
+msgstr ""
+
+#: includes/class-itmms-education.php:92
+msgid "Articles related to the biography of Prophet Muhammad (peace be upon him)."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:157
+msgid "Ask for pardon"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:144 admin/assets/js/modules/dashboard.js:38 admin/assets/js/modules/dashboard.js:62 admin/assets/js/modules/settings.js:84 admin/assets/js/modules/settings.js:92 public/class-itmms-public.php:742
 msgid "Asr"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:98 admin/assets/js/modules/settings.js:50
+#: admin/assets/js/modules/dashboard.js:98 admin/assets/js/modules/settings.js:66
 msgid "Asr Method"
 msgstr ""
 
@@ -145,64 +296,144 @@ msgstr ""
 msgid "Assalamu Alaikum"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:376
+#: admin/assets/js/modules/docs.js:229
+msgid "Assign native Dua Categories such as morning, food, or travel"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:54 includes/class-itmms-duas-library.php:306
+msgid "Audio"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:334
+msgid "Audio available"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:663
+msgid "Audio player to stream beautiful recitations of Surahs."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:663 admin/assets/js/modules/docs.js:704 admin/assets/js/modules/features.js:208 public/class-itmms-public.php:1599
+msgid "Audio Quran Player"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:702
+msgid "Audio Quran shortcode attributes"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:262
+msgid "Audio URL"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:567
 msgid "August"
 msgstr ""
 
-#: includes/class-itmms-settings.php:138
+#: admin/assets/js/modules/settings.js:50
+msgid "Auto API (Aladhan.com)"
+msgstr ""
+
+#: includes/class-itmms-settings.php:151
 msgid "Auto location, Azan countdown, Qibla"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:417
+#: admin/assets/js/modules/docs.js:613
 msgid "Automatically hides past events based on their end time"
 msgstr ""
 
-#: public/class-itmms-public.php:391 public/class-itmms-public.php:396 public/class-itmms-public.php:401 public/class-itmms-public.php:435 public/class-itmms-public.php:440 public/class-itmms-public.php:474 public/class-itmms-public.php:479 public/class-itmms-public.php:484 public/class-itmms-public.php:518 public/class-itmms-public.php:523
+#: public/class-itmms-public.php:565 public/class-itmms-public.php:570 public/class-itmms-public.php:575 public/class-itmms-public.php:609 public/class-itmms-public.php:614 public/class-itmms-public.php:648 public/class-itmms-public.php:653 public/class-itmms-public.php:658 public/class-itmms-public.php:692 public/class-itmms-public.php:697
 msgid "Available in MasjidOS Pro."
 msgstr ""
 
-#: admin/assets/js/app.js:877
+#: admin/assets/js/app.js:1052
 msgid "Available soon"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:395
+#: admin/assets/js/modules/docs.js:586
 msgid "Available when MasjidOS Pro is installed and active."
 msgstr ""
 
-#: public/class-itmms-public.php:381
+#: public/class-itmms-public.php:555
 msgid "Balanced prayer times card with Qibla and meta panel."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:311 admin/assets/js/modules/docs.js:323 admin/assets/js/modules/docs.js:335 admin/assets/js/modules/docs.js:347 admin/assets/js/modules/docs.js:359
+#: admin/assets/js/block-editor.js:201 admin/assets/js/block-editor.js:97 admin/assets/js/modules/docs.js:472 admin/assets/js/modules/docs.js:484 admin/assets/js/modules/docs.js:496 admin/assets/js/modules/docs.js:508 admin/assets/js/modules/docs.js:522 admin/assets/js/modules/docs.js:538 admin/assets/js/modules/docs.js:550 admin/assets/js/modules/features.js:22
 msgid "Bangla"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:425
+#: admin/assets/js/modules/docs.js:223
+msgid "Bangla Duas"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:619
 msgid "Bangla Events"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:181
+#: admin/assets/js/modules/docs.js:193
+msgid "Bangla Islamic Calendar"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:280
 msgid "Bangla Jumuah"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:124
+#: includes/class-itmms-duas-library.php:258
+msgid "Bangla Meaning"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:253
+msgid "Bangla Title"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:161
 msgid "Bangla Widget"
 msgstr ""
 
+#: admin/assets/js/modules/docs.js:132
+msgid "Bangladesh often starts with Karachi + Hanafi"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:119
+msgid "Banner"
+msgstr ""
+
 #. translators: %s: Prayer time before the configured minute offset is applied.
-#: admin/assets/js/modules/dashboard.js:46 public/templates/prayer-times.php:44
+#: admin/assets/js/modules/dashboard.js:46 public/templates/prayer-times.php:50
 msgid "Base time: %s"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:344
+#: admin/assets/js/modules/features.js:82
+msgid "Beautiful public cards for daily duas, morning and evening azkar, and Quranic supplications."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:211 includes/class-itmms-duas-azkar.php:213
+msgid "Before eating"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:247 includes/class-itmms-duas-azkar.php:249
+msgid "Before sleeping"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:535
 msgid "Before testing this shortcode, publish at least one notice from the Notices screen and make sure its start time has arrived."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:85
+#: admin/assets/js/modules/docs.js:116
 msgid "Best default for a public prayer times page or homepage section."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:92
+#: admin/assets/js/modules/docs.js:73
+msgid "Block Editor"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:150 includes/class-itmms-duas-azkar.php:258 includes/class-itmms-duas-azkar.php:276 includes/class-itmms-duas-azkar.php:366
+msgid "Bukhari"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:186
+msgid "Bukhari and Muslim"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:123
 msgid "Calculates every day locally"
 msgstr ""
 
@@ -210,15 +441,31 @@ msgstr ""
 msgid "Calculating..."
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:95
+#: admin/assets/js/modules/settings.js:130
 msgid "Calculation"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:43
+#: admin/assets/js/modules/docs.js:129 admin/assets/js/modules/settings.js:52
 msgid "Calculation Method"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:173
+#: admin/assets/js/modules/docs.js:33
+msgid "Calendar"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:97
+msgid "Calendar Block"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:190
+msgid "Calendar Settings"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:201
+msgid "Calendar Without Navigation"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:272
 msgid "Can show khatib photo, name, bio, topic, and language"
 msgstr ""
 
@@ -226,63 +473,115 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: public/class-itmms-public.php:469
+#: public/class-itmms-public.php:643
 msgid "Card-style monthly timetable for narrower sections."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:115
+#: admin/assets/js/modules/docs.js:521 admin/assets/js/modules/features.js:148 admin/assets/js/modules/features.js:86
+msgid "Cards"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:303 includes/class-itmms-education.php:65
+msgid "Categories"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87 includes/class-itmms-duas-azkar.php:27
+msgid "Category"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:152
 msgid "Change the widget heading for a homepage or masjid page."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:426
+#: admin/assets/js/modules/docs.js:383
+msgid "Changes calendar labels, month names, and number formatting."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:620
 msgid "Changes headers, dates, and location prefixes"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:247
+#: admin/assets/js/modules/docs.js:705
+msgid "Changes player option labels."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:355
 msgid "Changes public Jumuah labels."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:261
+#: admin/assets/js/modules/docs.js:369
 msgid "Changes public labels and prayer names."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:232
+#: admin/assets/js/modules/docs.js:339
 msgid "Changes public widget labels and prayer names."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:438
+#: admin/assets/js/modules/docs.js:632 admin/assets/js/modules/docs.js:643
 msgid "Changes public widget labels."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:436
+#: admin/assets/js/modules/docs.js:675 admin/assets/js/modules/docs.js:685
+msgid "Changes public widget translations."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:642
+msgid "Changes the archive heading."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:384
+msgid "Changes the calendar heading."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:630
 msgid "Changes the events list heading."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:277
+#: admin/assets/js/modules/docs.js:415
 msgid "Changes the list design heading."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:262
+#: admin/assets/js/modules/docs.js:704
+msgid "Changes the player heading."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:370
 msgid "Changes the table heading."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:230 admin/assets/js/modules/docs.js:248
+#: admin/assets/js/modules/docs.js:337 admin/assets/js/modules/docs.js:356 admin/assets/js/modules/docs.js:394 admin/assets/js/modules/docs.js:674 admin/assets/js/modules/docs.js:684 admin/assets/js/modules/docs.js:694
 msgid "Changes the widget heading."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:274
+#: admin/assets/js/modules/docs.js:695
+msgid "Changes translation meaning labels."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:395
+msgid "Changes widget labels and meanings."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:412
 msgid "Changes widget labels."
 msgstr ""
 
-#: public/class-itmms-public.php:278
+#: public/class-itmms-public.php:452
 msgid "Check back later for community lectures, prayers, and charity events."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:217
+#: admin/assets/js/modules/docs.js:129
+msgid "Choose a local calculation preset or Auto API from Settings > Calculation."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:665
+msgid "Choose from a selector dropdown in public widgets"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:321
 msgid "Choose Method"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:42
+#: admin/assets/js/modules/settings.js:47
 msgid "Choose the calculation rules used by local prayer time logic."
 msgstr ""
 
@@ -290,19 +589,19 @@ msgstr ""
 msgid "City"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:310 admin/assets/js/modules/docs.js:322 public/class-itmms-public.php:379 public/class-itmms-public.php:423
+#: admin/assets/js/block-editor.js:87 admin/assets/js/modules/docs.js:471 admin/assets/js/modules/docs.js:483 admin/assets/js/modules/features.js:40 public/class-itmms-public.php:553 public/class-itmms-public.php:597
 msgid "Classic"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:111
+#: admin/assets/js/modules/docs.js:148
 msgid "Classic Design"
 msgstr ""
 
-#: public/class-itmms-public.php:464
+#: public/class-itmms-public.php:638
 msgid "Clean monthly prayer timetable table."
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:157
+#: admin/assets/js/modules/settings.js:198
 msgid "Click the first number pair, for example %s, to copy it."
 msgstr ""
 
@@ -310,39 +609,63 @@ msgstr ""
 msgid "Clockwise from true north"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:310 admin/assets/js/modules/docs.js:322 admin/assets/js/modules/docs.js:332 public/class-itmms-public.php:384 public/class-itmms-public.php:428 public/class-itmms-public.php:467
+#: public/templates/announcements.php:31
+msgid "Close popup"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:319
+msgid "Close preview"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:88 admin/assets/js/modules/docs.js:471 admin/assets/js/modules/docs.js:483 admin/assets/js/modules/docs.js:493 admin/assets/js/modules/docs.js:521 admin/assets/js/modules/features.js:148 admin/assets/js/modules/features.js:40 admin/assets/js/modules/features.js:86 public/class-itmms-public.php:558 public/class-itmms-public.php:602 public/class-itmms-public.php:641
 msgid "Compact"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:119
+#: admin/assets/js/modules/docs.js:156
 msgid "Compact Design"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:176
+#: admin/assets/js/modules/docs.js:219
+msgid "Compact Duas"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:275
 msgid "Compact Jumuah"
 msgstr ""
 
-#: public/class-itmms-public.php:513
+#: public/class-itmms-public.php:687
 msgid "Compact scrolling announcement strip."
 msgstr ""
 
-#: admin/assets/js/app.js:87 admin/assets/js/modules/dashboard.js:114 admin/assets/js/modules/dashboard.js:135
+#: admin/assets/js/app.js:92 admin/assets/js/modules/dashboard.js:114 admin/assets/js/modules/dashboard.js:135
 msgid "Configure"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:110
+msgid "Configure fullscreen mosque display layout, theme, and font size options."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:398
+msgid "Controls how many duas appear."
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:142
 msgid "Coordinates"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:160
+#: admin/assets/js/modules/settings.js:201
 msgid "Coordinates are more accurate than city name. If your timetable is still 1-3 minutes different, use Prayer Time Adjustments below."
 msgstr ""
 
-#: admin/assets/js/app.js:736
+#: admin/assets/js/app.js:916 includes/class-itmms-duas-azkar.php:55
 msgid "Copied"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:297
+#: admin/assets/js/app.js:488 public/templates/hadith.php:12 public/templates/quran-verse.php:13
+msgid "Copied!"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:448
 msgid "Copy"
 msgstr ""
 
@@ -350,51 +673,83 @@ msgstr ""
 msgid "Copy a shortcode, paste it into a WordPress page, and keep this page as your built-in memory."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:216
+#: admin/assets/js/app.js:492
+msgid "Copy failed. Please copy the URL manually."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:320
 msgid "Copy latitude and longitude from Google Maps for the exact masjid location."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:308 admin/assets/js/modules/docs.js:320 admin/assets/js/modules/docs.js:330 admin/assets/js/modules/docs.js:343 admin/assets/js/modules/docs.js:356
+#: admin/assets/js/modules/settings.js:280
+msgid "Copy Link"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:270
+msgid "Copy shortcode"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:469 admin/assets/js/modules/docs.js:481 admin/assets/js/modules/docs.js:491 admin/assets/js/modules/docs.js:504 admin/assets/js/modules/docs.js:519 admin/assets/js/modules/docs.js:534 admin/assets/js/modules/docs.js:547
 msgid "Copy Shortcode"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:515
+msgid "Copy this URL for a fullscreen mosque TV or lobby display."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:515 admin/assets/js/modules/features.js:266
+msgid "Copy URL"
 msgstr ""
 
 #: admin/assets/js/modules/settings.js:31
 msgid "Core identity, location, and timezone details used across widgets."
 msgstr ""
 
-#: admin/assets/js/app.js:836
+#: admin/assets/js/app.js:1017
 msgid "Could not save. Please try again."
+msgstr ""
+
+#: admin/assets/js/modules/features.js:149
+msgid "Counter"
 msgstr ""
 
 #: admin/assets/js/modules/settings.js:34
 msgid "Country"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:308
+#: admin/assets/js/modules/docs.js:469
 msgid "Create a copy-ready prayer widget shortcode without memorizing attributes."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:320
+#: admin/assets/js/modules/docs.js:504
+msgid "Create a Hijri + Gregorian calendar shortcode with optional month controls."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:481
 msgid "Create a Jumuah widget shortcode for Friday pages, sidebars, or homepage sections."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:330
+#: admin/assets/js/modules/docs.js:491
 msgid "Create a monthly timetable shortcode for public pages or printable notice-board views."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:356
+#: admin/assets/js/modules/docs.js:519
+msgid "Create a public duas and azkar widget shortcode."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:547
 msgid "Create a public events feed shortcode for community pages or mosque notice boards."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:343
+#: admin/assets/js/modules/docs.js:534
 msgid "Create a public notice list or compact ticker from your active announcements."
 msgstr ""
 
-#: public/class-itmms-public.php:226
+#: public/class-itmms-public.php:400
 msgid "Create a published notice whose start date has arrived and end date has not passed."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:159
+#: admin/assets/js/modules/docs.js:250
 msgid "Create and schedule notices from the Notices screen"
 msgstr ""
 
@@ -406,43 +761,79 @@ msgstr ""
 msgid "Create public notices, urgent updates, and scheduled Jumuah messages."
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:54
+#: admin/assets/js/modules/settings.js:71
 msgid "Currency"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:258 admin/assets/js/modules/docs.js:259
+#: admin/assets/js/modules/docs.js:366 admin/assets/js/modules/docs.js:367 admin/assets/js/modules/docs.js:381 admin/assets/js/modules/docs.js:382
 msgid "current"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:333
+#: admin/assets/js/modules/docs.js:494 admin/assets/js/modules/docs.js:506
 msgid "Current month"
 msgstr ""
 
-#: public/class-itmms-public.php:703
+#: public/class-itmms-public.php:877
 msgid "Current Month"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:334
+#: admin/assets/js/modules/docs.js:495 admin/assets/js/modules/docs.js:507
 msgid "Current year"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:115
+#: admin/assets/js/modules/docs.js:152
 msgid "Custom Title"
 msgstr ""
 
-#: admin/assets/js/app.js:72 admin/assets/js/app.js:788 admin/assets/js/app.js:86
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Daily"
+msgstr ""
+
+#: includes/class-itmms-settings.php:154
+msgid "Daily duas, azkar counters, sharing, and audio-ready cards"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:655
+msgid "Daily random Hadith from authentic collections."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:651
+msgid "Daily random verse from the Quran in Arabic, English, and Bangla."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:24
+msgid "Daily remembrance"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:144
+msgid "Daily supplications & remembrances with Arabic text, transliteration, meaning, recitation counter, and audio support."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:112
+msgid "Dark Mode (Gold & Charcoal)"
+msgstr ""
+
+#: admin/assets/js/app.js:75 admin/assets/js/app.js:91 admin/assets/js/app.js:968 admin/class-itmms-admin.php:71 admin/class-itmms-admin.php:72
 msgid "Dashboard"
 msgstr ""
 
-#: public/class-itmms-public.php:695
+#: public/class-itmms-public.php:869
 msgid "Date"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:380
+#: admin/assets/js/modules/settings.js:70
+msgid "Days, -3 to +3. Use this if your local moon-sighting calendar is one day different."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:571
 msgid "December"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:422
+#: admin/assets/js/modules/docs.js:438
+msgid "default"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:616
 msgid "Defaults to 5 events"
 msgstr ""
 
@@ -450,11 +841,11 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: admin/assets/js/app.js:290
+#: admin/assets/js/app.js:301
 msgid "Delete this event permanently?"
 msgstr ""
 
-#: admin/assets/js/app.js:241
+#: admin/assets/js/app.js:252
 msgid "Delete this notice permanently?"
 msgstr ""
 
@@ -462,27 +853,51 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:310 admin/assets/js/modules/docs.js:322 admin/assets/js/modules/docs.js:332 admin/assets/js/modules/docs.js:346 admin/assets/js/modules/docs.js:358
+#: admin/assets/js/block-editor.js:84 admin/assets/js/modules/docs.js:471 admin/assets/js/modules/docs.js:483 admin/assets/js/modules/docs.js:493 admin/assets/js/modules/docs.js:521 admin/assets/js/modules/docs.js:537 admin/assets/js/modules/docs.js:549 admin/assets/js/modules/features.js:119 admin/assets/js/modules/features.js:148 admin/assets/js/modules/features.js:40 admin/assets/js/modules/features.js:86
 msgid "Design"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:178
+#: admin/assets/js/block-editor.js:145
+msgid "Design: "
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:277
 msgid "Designed for small spaces"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:313
+msgid "Desktop view"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:37
 msgid "Details"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:37 admin/assets/js/modules/dashboard.js:61 admin/assets/js/modules/settings.js:66 admin/assets/js/modules/settings.js:74
+#: admin/assets/js/modules/settings.js:41
+msgid "Detect My Location"
+msgstr ""
+
+#: admin/assets/js/app.js:424
+msgid "Detecting location..."
+msgstr ""
+
+#: includes/class-itmms-hijri.php:132
+msgid "Dhu al-Hijjah"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:131
+msgid "Dhu al-Qadah"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:37 admin/assets/js/modules/dashboard.js:61 admin/assets/js/modules/settings.js:83 admin/assets/js/modules/settings.js:91
 msgid "Dhuhr"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:205 public/class-itmms-public.php:516
+#: admin/assets/js/modules/docs.js:309 public/class-itmms-public.php:690
 msgid "Digital Board"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:346
+#: admin/assets/js/modules/docs.js:537
 msgid "Digital Board (Pro)"
 msgstr ""
 
@@ -490,15 +905,43 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:419
-msgid "Displays location, date range, and descriptions"
+#: admin/assets/js/block-editor.js:161
+msgid "Display a dual Gregorian + Hijri calendar with Islamic holy days and events."
 msgstr ""
 
-#: admin/assets/js/app.js:77 admin/assets/js/app.js:793
+#: admin/assets/js/block-editor.js:15
+msgid "Display daily prayer times, countdown, Qibla compass, and timezone details."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:92
+msgid "Display modes and blocks"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:660
+msgid "Displays Arabic, transliteration, and meanings"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:612
+msgid "Displays event featured image at card header side"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:197
+msgid "Displays the beautiful 99 names of Allah (Asmaul Husna) in a grid with transliteration and meanings."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:253
+msgid "Displays the highest priority notice as a slim strip banner"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:36
+msgid "Displays today's prayer times with countdown to next prayer, Qibla compass, and Hijri date."
+msgstr ""
+
+#: admin/assets/js/app.js:82 admin/assets/js/app.js:974
 msgid "Docs"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:126
+#: admin/assets/js/modules/docs.js:163
 msgid "Does not add Arabic beside the name"
 msgstr ""
 
@@ -506,12 +949,80 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:66
+#: admin/assets/js/modules/docs.js:72
 msgid "Drag the Shortcode widget into your layout and paste the shortcode there."
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:50
+msgid "Dua"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:75 includes/class-itmms-duas-library.php:83
+msgid "Dua Categories"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:76
+msgid "Dua Category"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:98
+msgid "Dua Details"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:68
+msgid "Dual Hijri + Gregorian calendar with Islamic holy days highlighted and mosque events overlay."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:34
+msgid "Duas"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:394 admin/assets/js/modules/features.js:143 includes/class-itmms-duas-azkar.php:23 includes/class-itmms-settings.php:154 public/class-itmms-public.php:295
+msgid "Duas & Azkar"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:392
+msgid "Duas & Azkar attributes"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:519
+msgid "Duas & Azkar Generator"
+msgstr ""
+
+#: public/class-itmms-public.php:312
+msgid "Duas & Azkar is disabled"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:210 admin/assets/js/modules/features.js:81
+msgid "Duas & Azkar Widget"
+msgstr ""
+
+#: admin/assets/js/app.js:78 admin/assets/js/modules/docs.js:227 admin/class-itmms-admin.php:81 admin/class-itmms-admin.php:82 includes/class-itmms-duas-library.php:49 includes/class-itmms-duas-library.php:56
+msgid "Duas Library"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:58 includes/class-itmms-prayer-times.php:419
+msgid "Dubai"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:62 admin/assets/js/modules/dashboard.js:101 admin/assets/js/modules/events.js:59
 msgid "Edit"
+msgstr ""
+
+#: includes/class-itmms-education.php:27
+msgid "Edit Article"
+msgstr ""
+
+#: includes/class-itmms-education.php:61
+msgid "Edit Category"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:52
+msgid "Edit Dua"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:79
+msgid "Edit Dua Category"
 msgstr ""
 
 #: admin/assets/js/modules/events.js:34
@@ -522,19 +1033,31 @@ msgstr ""
 msgid "Editing notice"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:47
+#: admin/assets/js/modules/docs.js:37
+msgid "Education"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:56 includes/class-itmms-prayer-times.php:409
 msgid "Egyptian Authority"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:81
+#: admin/assets/js/modules/docs.js:287
+msgid "Embed downloadable and playable audio recordings easily"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:98
 msgid "Enable Jumuah widget"
 msgstr ""
 
-#: public/class-itmms-public.php:197
+#: public/class-itmms-public.php:371
 msgid "Enable the Announcements module before using this shortcode."
 msgstr ""
 
-#: public/class-itmms-public.php:262
+#: public/class-itmms-public.php:313
+msgid "Enable the Duas & Azkar module before using this shortcode."
+msgstr ""
+
+#: public/class-itmms-public.php:436
 msgid "Enable the Events module before using this shortcode."
 msgstr ""
 
@@ -550,23 +1073,39 @@ msgstr ""
 msgid "Ends %s"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:311 admin/assets/js/modules/docs.js:323 admin/assets/js/modules/docs.js:335 admin/assets/js/modules/docs.js:347 admin/assets/js/modules/docs.js:359
+#: admin/assets/js/block-editor.js:200 admin/assets/js/block-editor.js:96 admin/assets/js/modules/docs.js:472 admin/assets/js/modules/docs.js:484 admin/assets/js/modules/docs.js:496 admin/assets/js/modules/docs.js:508 admin/assets/js/modules/docs.js:522 admin/assets/js/modules/docs.js:538 admin/assets/js/modules/docs.js:550 admin/assets/js/modules/features.js:21
 msgid "English"
 msgstr ""
 
-#: admin/assets/js/app.js:329
+#: includes/class-itmms-duas-library.php:257
+msgid "English Meaning"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:301 includes/class-itmms-duas-azkar.php:303
+msgid "Entering the masjid"
+msgstr ""
+
+#: public/class-itmms-public.php:1406
+msgid "Error"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Evening"
+msgstr ""
+
+#: admin/assets/js/app.js:340
 msgid "Event created."
 msgstr ""
 
-#: includes/class-itmms-events.php:192 includes/class-itmms-rest.php:469
+#: includes/class-itmms-events.php:271 includes/class-itmms-rest.php:805 public/class-itmms-public.php:1406
 msgid "Event not found."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:434
+#: admin/assets/js/modules/docs.js:628
 msgid "Event shortcode attributes"
 msgstr ""
 
-#: includes/class-itmms-events.php:160 includes/class-itmms-events.php:200
+#: includes/class-itmms-events.php:239 includes/class-itmms-events.php:279
 msgid "Event start time is required."
 msgstr ""
 
@@ -574,32 +1113,40 @@ msgstr ""
 msgid "Event Title"
 msgstr ""
 
-#: includes/class-itmms-events.php:157 includes/class-itmms-events.php:197
+#: includes/class-itmms-events.php:236 includes/class-itmms-events.php:276
 msgid "Event title is required."
 msgstr ""
 
-#: admin/assets/js/app.js:329
+#: admin/assets/js/app.js:340
 msgid "Event updated."
 msgstr ""
 
-#: admin/assets/js/app.js:74 admin/assets/js/app.js:790 admin/assets/js/modules/docs.js:34 admin/assets/js/modules/events.js:29 includes/class-itmms-settings.php:140
+#: admin/assets/js/app.js:77 admin/assets/js/app.js:970 admin/assets/js/modules/docs.js:36 admin/assets/js/modules/events.js:29 includes/class-itmms-settings.php:153
 msgid "Events"
 msgstr ""
 
-#: public/class-itmms-public.php:261
+#: public/class-itmms-public.php:435
 msgid "Events are disabled"
 msgstr ""
 
-#: includes/class-itmms-settings.php:140
+#: includes/class-itmms-settings.php:153
 msgid "Events calendar, timings, and location registration"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:356
+#: admin/assets/js/modules/docs.js:547
 msgid "Events Generator"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:415
+#: admin/assets/js/modules/docs.js:606
 msgid "Events List"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:129
+msgid "Events Widget"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:297
+msgid "Everything your mosque website needs — interactive widgets, calendars, TV displays, and more."
 msgstr ""
 
 #: admin/assets/js/modules/events.js:35
@@ -610,7 +1157,7 @@ msgstr ""
 msgid "Example: Friday parking update"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:88
+#: admin/assets/js/modules/settings.js:105
 msgid "Example: Imam & Khatib, Powerup Masjid."
 msgstr ""
 
@@ -622,63 +1169,124 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:163
+#: admin/assets/js/modules/docs.js:262
 msgid "Expiry rules still apply in the background"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:102
+#: admin/assets/js/modules/docs.js:139
 msgid "Explicitly use the free table design."
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:35 admin/assets/js/modules/dashboard.js:59 admin/assets/js/modules/settings.js:64 admin/assets/js/modules/settings.js:73
+#: admin/assets/js/modules/settings.js:120
+msgid "Extra Large"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:35 admin/assets/js/modules/dashboard.js:59 admin/assets/js/modules/settings.js:81 admin/assets/js/modules/settings.js:90
 msgid "Fajr"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:370
+#: admin/assets/js/modules/docs.js:80
+msgid "Fastest way to choose a widget"
+msgstr ""
+
+#: admin/assets/js/app.js:79 admin/assets/js/app.js:971
+msgid "Features"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:82
+msgid "Features Page"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:561
 msgid "February"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:157
+#: admin/assets/js/modules/docs.js:286
+msgid "Filter archive entries by specific date"
+msgstr ""
+
+#: public/templates/khutbah-archive.php:13
+msgid "Filter by Date"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:248
 msgid "Filter the widget to a single notice type."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:275
+#: admin/assets/js/modules/docs.js:413
 msgid "Filters public notices by type."
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:63
+#: admin/assets/js/modules/docs.js:216
+msgid "Filters the built-in collection"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:396
+msgid "Filters the built-in dua collection."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:80
 msgid "Fine-tune calculated times to match the official masjid timetable."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:147
+#: admin/assets/js/modules/docs.js:238
 msgid "First create and publish a notice from MasjidOS > Notices"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:416
+#: admin/assets/js/modules/docs.js:607
 msgid "First create and schedule an event from MasjidOS > Events"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:208 admin/assets/js/modules/settings.js:82 public/class-itmms-public.php:639
+#: admin/assets/js/modules/settings.js:267 admin/assets/js/modules/settings.js:99 public/class-itmms-public.php:813
 msgid "First Jumuah"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:168
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Food"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:220
 msgid "For Bangladesh use %1$s. If this is %2$s, prayer times will be calculated as UTC and will look wrong."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:215
+#: admin/assets/js/modules/docs.js:319
 msgid "For Bangladesh use Asia/Dhaka. Wrong timezone is the most common cause of wrong prayer times."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:217
-msgid "For Bangladesh, Karachi + Hanafi is a sensible default."
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Forgiveness"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:111
+#: admin/assets/js/modules/docs.js:148
 msgid "Free design preset for regular content width pages."
 msgstr ""
 
-#: admin/assets/js/modules/announcements.js:68 admin/assets/js/modules/docs.js:348 public/class-itmms-public.php:750
+#: admin/assets/js/modules/docs.js:85
+msgid "Free designs render from this plugin. Pro design keys are documented as placeholders and are rendered only when a Pro plugin is active."
+msgstr ""
+
+#. translators: %s: Khatib name
+#: includes/class-itmms-events.php:528
+msgid "Friday Jumuah Prayer"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:101
+msgid "Friday prayer schedule with Khutbah & Jamaat times, multiple sessions support."
+msgstr ""
+
+#: admin/assets/js/modules/features.js:53
+msgid "Full month prayer timetable with Hijri dates, print support, and month navigation."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:438
+msgid "Fullscreen board using saved TV Display settings."
+msgstr ""
+
+#: admin/assets/js/modules/features.js:221
+msgid "Fullscreen mosque TV board — shows prayer times, countdown, Hijri date, and scrolling notices."
+msgstr ""
+
+#: admin/assets/js/modules/announcements.js:68 admin/assets/js/modules/docs.js:539 public/class-itmms-public.php:938
 msgid "General"
 msgstr ""
 
@@ -686,83 +1294,159 @@ msgstr ""
 msgid "Generators"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:75
+#: admin/assets/js/app.js:419
+msgid "Geolocation is not supported by your browser."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:182
+msgid "Glory is to Allah and praise is to Him."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:344 includes/class-itmms-duas-azkar.php:346
+msgid "Glory is to Him who has subjected this to us, and we could never have it by our own efforts."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:106
 msgid "Go to Settings > Jumuah Settings. Add First Jumuah and optional Second Jumuah times."
 msgstr ""
 
-#: admin/assets/js/app.js:87
+#: admin/assets/js/modules/docs.js:95
+msgid "Go to Settings > TV Display to choose theme, logo, font size, and announcement rotation speed."
+msgstr ""
+
+#: admin/assets/js/app.js:92
 msgid "Go to WordPress Dashboard"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:94
+#: admin/assets/js/modules/docs.js:254
+msgid "Golden style auto-applied during Ramadan"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:194 admin/assets/js/modules/docs.js:224
+msgid "Good for Bangla mosque websites"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:125
 msgid "Good for dedicated timetable pages"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:174
+#: admin/assets/js/modules/docs.js:273
 msgid "Good for homepage and Friday notice pages"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:116
+#: admin/assets/js/modules/docs.js:153
 msgid "Good for homepage sections"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:108
+#: admin/assets/js/modules/docs.js:213
+msgid "Good for homepages, sidebars, and learning pages"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:145
 msgid "Good for narrower content areas"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:113
+#: admin/assets/js/modules/docs.js:150
 msgid "Good for pages and homepage sections"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:155
+#: admin/assets/js/modules/docs.js:246
 msgid "Good for urgent and short updates"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:161
+#: includes/class-itmms-duas-azkar.php:103
+msgid "Good in this world and the next"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:114
+msgid "Green Mode (Emerald & Gold)"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:655
+msgid "Hadith of Day"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:684 admin/assets/js/modules/features.js:184 public/class-itmms-public.php:1543
+msgid "Hadith of the Day"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:682
+msgid "Hadith shortcode attributes"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:260
 msgid "Hide Dates"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:137
+#: admin/assets/js/modules/docs.js:166
+msgid "Hide Hijri Date"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:178
 msgid "Hide Iqamah"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:133
+#: admin/assets/js/modules/docs.js:174
 msgid "Hide Meta"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:129
+#: admin/assets/js/modules/docs.js:170
 msgid "Hide Qibla"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:186
+#: admin/assets/js/modules/docs.js:290
 msgid "Hides khatib profile, topic, language, and location"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:131
+#: admin/assets/js/modules/docs.js:202
+msgid "Hides month and year controls"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:172
 msgid "Hides only the Qibla panel"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:120
+#: admin/assets/js/modules/docs.js:157
 msgid "Hides the side panel automatically"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:220
+msgid "Hides transliteration to save space"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:40
 msgid "Higher notices appear first."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:109
+#: admin/assets/js/modules/docs.js:146
 msgid "Highlights the current day"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:87
+#: admin/assets/js/modules/docs.js:118
 msgid "Highlights the current prayer"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:188
+msgid "Highlights today and important Islamic dates"
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:101
 msgid "Hijri date"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:153
+#: admin/assets/js/modules/settings.js:70
+msgid "Hijri Date Adjustment"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:168
+msgid "Hijri date can be adjusted from Settings > Calculation"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Home"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:194
 msgid "How to find latitude and longitude"
 msgstr ""
 
@@ -770,188 +1454,346 @@ msgstr ""
 msgid "Imam"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:103 admin/assets/js/modules/docs.js:107 admin/assets/js/modules/docs.js:112 admin/assets/js/modules/docs.js:122 admin/assets/js/modules/docs.js:153 admin/assets/js/modules/docs.js:177
-msgid "Included in the free plugin"
+#: admin/assets/js/modules/docs.js:97
+msgid "In the block editor, add the MasjidOS Islamic Calendar block for a Hijri + Gregorian calendar section."
 msgstr ""
 
 #: admin/assets/js/modules/docs.js:96
+msgid "In the block editor, add the MasjidOS Prayer Times block when you want visual controls instead of shortcode text."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:290 includes/class-itmms-duas-azkar.php:292
+msgid "In the name of Allah, I trust in Allah, and there is no power nor strength except with Allah."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:218 includes/class-itmms-duas-azkar.php:220
+msgid "In the name of Allah."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:254 includes/class-itmms-duas-azkar.php:256
+msgid "In Your name, O Allah, I die and I live."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:140 admin/assets/js/modules/docs.js:144 admin/assets/js/modules/docs.js:149 admin/assets/js/modules/docs.js:159 admin/assets/js/modules/docs.js:244 admin/assets/js/modules/docs.js:276
+msgid "Included in the free plugin"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:610
+msgid "Includes Add to Calendar action (.ics files) supporting Google & Apple Calendar"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:211
+msgid "Includes Arabic, transliteration, meaning, and source"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:127
 msgid "Includes Current Month and timetable-only Print actions"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:150
-msgid "Includes notice type and publish date"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:89
-msgid "Includes Qibla direction and calculation meta"
-msgstr ""
-
-#: admin/assets/js/modules/dashboard.js:51 admin/assets/js/modules/settings.js:97 public/class-itmms-public.php:564 public/class-itmms-public.php:696
-msgid "Iqamah"
-msgstr ""
-
-#: admin/assets/js/modules/settings.js:72
-msgid "Iqamah Times"
-msgstr ""
-
-#: admin/assets/js/modules/dashboard.js:40 admin/assets/js/modules/dashboard.js:64 admin/assets/js/modules/settings.js:69 admin/assets/js/modules/settings.js:77
-msgid "Isha"
-msgstr ""
-
-#: admin/assets/js/modules/dashboard.js:118 admin/assets/js/modules/settings.js:186 public/class-itmms-public.php:638
-msgid "Jamaat"
-msgstr ""
-
-#: admin/assets/js/modules/settings.js:177
-msgid "Jamaat start time"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:369
-msgid "January"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:375
-msgid "July"
-msgstr ""
-
-#: admin/assets/js/modules/announcements.js:68 admin/assets/js/modules/announcements.js:74 admin/assets/js/modules/dashboard.js:114 admin/assets/js/modules/docs.js:32 admin/assets/js/modules/docs.js:348 admin/assets/js/modules/settings.js:98 public/class-itmms-public.php:752
-msgid "Jumuah"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:288
-msgid "Jumuah design presets"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:320
-msgid "Jumuah Generator"
-msgstr ""
-
-#: admin/assets/js/modules/settings.js:89
-msgid "Jumuah Notice"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:248 public/class-itmms-public.php:302 public/class-itmms-public.php:636
-msgid "Jumuah Prayer"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:75
-msgid "Jumuah Sessions"
-msgstr ""
-
-#: admin/assets/js/modules/settings.js:80
-msgid "Jumuah Settings"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:243
-msgid "Jumuah shortcode attributes"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:170
-msgid "Jumuah Widget"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:185
-msgid "Jumuah Without Meta"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:374
-msgid "June"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:138
-msgid "Keeps Azan/prayer time rows clean"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:121
-msgid "Keeps countdown and prayer table"
+#: admin/assets/js/modules/docs.js:661
+msgid "Includes hover highlights and responsive structure"
 msgstr ""
 
 #: admin/assets/js/modules/docs.js:130
-msgid "Keeps next prayer countdown"
+msgid "Includes Karachi, MWL, ISNA, Egypt, Makkah, Gulf, Singapore, Tehran, and Jafari presets"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:183
-msgid "Keeps your configured topic and khatib text unchanged"
+#: admin/assets/js/modules/docs.js:241
+msgid "Includes notice type and publish date"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:120
+msgid "Includes Qibla direction and calculation meta"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:657
+msgid "Includes share button and source references"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:653
+msgid "Includes share button and Tafsir reference link"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:51 admin/assets/js/modules/settings.js:132 public/class-itmms-public.php:738 public/class-itmms-public.php:870
+msgid "Iqamah"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:89
+msgid "Iqamah Times"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:40 admin/assets/js/modules/dashboard.js:64 admin/assets/js/modules/settings.js:86 admin/assets/js/modules/settings.js:94
+msgid "Isha"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:168 admin/assets/js/modules/docs.js:187 admin/assets/js/modules/docs.js:384 admin/assets/js/modules/features.js:67 public/class-itmms-public.php:1148 public/class-itmms-public.php:208
+msgid "Islamic Calendar"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:379
+msgid "Islamic calendar attributes"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:504
+msgid "Islamic Calendar Generator"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:608
+msgid "Islamic holidays automatically calculated and merged using local Hijri engine"
+msgstr ""
+
+#: includes/class-itmms-events.php:481
+msgid "Islamic holy day automatically calculated from the Hijri calendar."
+msgstr ""
+
+#: includes/class-itmms-prayer-times.php:404
+msgid "ISNA"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:63 includes/class-itmms-prayer-times.php:445
+msgid "Jafari"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:118 admin/assets/js/modules/settings.js:245 public/class-itmms-public.php:812
+msgid "Jamaat"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:236
+msgid "Jamaat start time"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:560
+msgid "January"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:566
+msgid "July"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:125
+msgid "Jumada al-awwal"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:126
+msgid "Jumada al-thani"
+msgstr ""
+
+#: admin/assets/js/modules/announcements.js:68 admin/assets/js/modules/announcements.js:74 admin/assets/js/modules/dashboard.js:114 admin/assets/js/modules/docs.js:32 admin/assets/js/modules/docs.js:539 admin/assets/js/modules/settings.js:133 public/class-itmms-public.php:940
+msgid "Jumuah"
+msgstr ""
+
+#. translators: %d: session number index
+#: public/templates/tv-display.php:239
+msgid "Jumuah %d"
 msgstr ""
 
 #: admin/assets/js/modules/docs.js:427
+msgid "Jumuah design presets"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:481
+msgid "Jumuah Generator"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:642 admin/assets/js/modules/features.js:160 public/class-itmms-public.php:1451
+msgid "Jumuah Khutbah Archive"
+msgstr ""
+
+#. translators: %s: Khatib name
+#: includes/class-itmms-events.php:528
+msgid "Jumuah Khutbah by %s"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:106
+msgid "Jumuah Notice"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:356 public/class-itmms-public.php:476 public/class-itmms-public.php:810
+msgid "Jumuah Prayer"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:106
+msgid "Jumuah Sessions"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:97
+msgid "Jumuah Settings"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:351
+msgid "Jumuah shortcode attributes"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:100
+msgid "Jumuah Times"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:269
+msgid "Jumuah Widget"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:289
+msgid "Jumuah Without Meta"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:565
+msgid "June"
+msgstr ""
+
+#: includes/class-itmms-prayer-times.php:394
+msgid "Karachi"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:221
+msgid "Keeps Arabic and meaning visible"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:179
+msgid "Keeps Azan/prayer time rows clean"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:158
+msgid "Keeps countdown and prayer table"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:195
+msgid "Keeps event titles and descriptions exactly as you entered them"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:171
+msgid "Keeps next prayer countdown"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:167
+msgid "Keeps the timezone visible"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:282
+msgid "Keeps your configured topic and khatib text unchanged"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:621
 msgid "Keeps your custom event title and description unchanged"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:120 public/class-itmms-public.php:641
+#: admin/assets/js/modules/dashboard.js:120 public/class-itmms-public.php:815 public/templates/khutbah-archive.php:14
 msgid "Khatib"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:86
+#: admin/assets/js/modules/settings.js:103
 msgid "Khatib Name"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:87
+#: admin/assets/js/modules/settings.js:104
 msgid "Khatib Photo"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:76
+#: admin/assets/js/modules/docs.js:107
 msgid "Khatib Profile"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:88
+#: admin/assets/js/modules/settings.js:105
 msgid "Khatib Short Bio"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:117 admin/assets/js/modules/settings.js:185 public/class-itmms-public.php:637
+#: admin/assets/js/modules/dashboard.js:117 admin/assets/js/modules/settings.js:244 public/class-itmms-public.php:811
 msgid "Khutbah"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:85
+#: admin/assets/js/modules/docs.js:284
+msgid "Khutbah Archive"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:640
+msgid "Khutbah Archive shortcode attributes"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:102
 msgid "Khutbah Language"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:84
+#: admin/assets/js/modules/settings.js:101
 msgid "Khutbah Topic"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:184
+#: admin/assets/js/modules/settings.js:60 includes/class-itmms-prayer-times.php:429
+msgid "Kuwait"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:243
 msgid "Label"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:311 admin/assets/js/modules/docs.js:323 admin/assets/js/modules/docs.js:335 admin/assets/js/modules/docs.js:347 admin/assets/js/modules/docs.js:359 public/class-itmms-public.php:643
+#: admin/assets/js/block-editor.js:197 admin/assets/js/block-editor.js:93 admin/assets/js/modules/docs.js:472 admin/assets/js/modules/docs.js:484 admin/assets/js/modules/docs.js:496 admin/assets/js/modules/docs.js:508 admin/assets/js/modules/docs.js:522 admin/assets/js/modules/docs.js:538 admin/assets/js/modules/docs.js:550 admin/assets/js/modules/features.js:104 admin/assets/js/modules/features.js:118 admin/assets/js/modules/features.js:133 admin/assets/js/modules/features.js:147 admin/assets/js/modules/features.js:164 admin/assets/js/modules/features.js:176 admin/assets/js/modules/features.js:188 admin/assets/js/modules/features.js:200 admin/assets/js/modules/features.js:212 admin/assets/js/modules/features.js:39 admin/assets/js/modules/features.js:56 admin/assets/js/modules/features.js:71 admin/assets/js/modules/features.js:85 public/class-itmms-public.php:817 public/templates/khutbah-archive.php:15
 msgid "Language"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:146 admin/assets/js/block-editor.js:234
+msgid "Language: "
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:119
+msgid "Large"
 msgstr ""
 
 #: admin/assets/js/modules/settings.js:37
 msgid "Latitude"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:187
+#: admin/assets/js/modules/settings.js:246
 msgid "Leave blank if your masjid has only one Jumuah."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:235
+#: includes/class-itmms-duas-azkar.php:283 includes/class-itmms-duas-azkar.php:285
+msgid "Leaving home"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:319 includes/class-itmms-duas-azkar.php:321
+msgid "Leaving the masjid"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:342
 msgid "Legacy shortcut. Use design=\"compact\" for new pages."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:349 admin/assets/js/modules/docs.js:360
+#: admin/assets/js/modules/settings.js:113
+msgid "Light Mode (Teal & Slate)"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:524 admin/assets/js/modules/docs.js:540 admin/assets/js/modules/docs.js:551
 msgid "Limit"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:421
+#: admin/assets/js/modules/docs.js:615
 msgid "Limit Events"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:421
+#: admin/assets/js/modules/docs.js:615
 msgid "Limit the number of events displayed on the page."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:276
+#: admin/assets/js/modules/docs.js:414
 msgid "Limits the number of active notices shown."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:439
+#: admin/assets/js/modules/docs.js:633
 msgid "Limits the number of events shown."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:346 admin/assets/js/modules/docs.js:358
+#: admin/assets/js/modules/docs.js:644
+msgid "Limits the number of khutbahs shown."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:537 admin/assets/js/modules/docs.js:549 admin/assets/js/modules/features.js:119
 msgid "List"
+msgstr ""
+
+#: public/templates/khutbah-archive.php:16
+msgid "Listen to Khutbah"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:53
+msgid "Listen to pronunciation"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:32
@@ -962,35 +1804,55 @@ msgstr ""
 msgid "Live overview for your masjid operations."
 msgstr ""
 
+#: admin/assets/js/modules/docs.js:83 admin/assets/js/modules/features.js:278 admin/assets/js/modules/features.js:311
+msgid "Live Preview"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:327
+msgid "Loading preview…"
+msgstr ""
+
 #: admin/assets/js/modules/dashboard.js:97
 msgid "Local calculation"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:141 admin/assets/js/modules/events.js:40 public/class-itmms-public.php:566 public/class-itmms-public.php:644 public/templates/events.php:11
+#: admin/assets/js/modules/settings.js:49
+msgid "Local Calculation (Offline)"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:141 admin/assets/js/modules/events.js:40 public/class-itmms-public.php:740 public/class-itmms-public.php:818 public/templates/events.php:13
 msgid "Location"
+msgstr ""
+
+#: admin/assets/js/app.js:470
+msgid "Location detected and coordinates updated."
 msgstr ""
 
 #: admin/assets/js/modules/settings.js:38
 msgid "Longitude"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:39 admin/assets/js/modules/dashboard.js:63 admin/assets/js/modules/settings.js:68 admin/assets/js/modules/settings.js:76
+#: admin/assets/js/modules/dashboard.js:39 admin/assets/js/modules/dashboard.js:63 admin/assets/js/modules/settings.js:85 admin/assets/js/modules/settings.js:93
 msgid "Maghrib"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:187
+#: admin/assets/js/modules/settings.js:246
 msgid "Main Friday jamaat shown in the public widget."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:135
+#: admin/assets/js/modules/docs.js:176
 msgid "Makes the widget visually shorter"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:371
+#: admin/assets/js/modules/docs.js:562
 msgid "March"
 msgstr ""
 
-#: admin/assets/js/app.js:64 admin/assets/js/modules/shared.js:142
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Masjid"
+msgstr ""
+
+#: admin/assets/js/app.js:67 admin/assets/js/modules/shared.js:143
 msgid "Masjid Admin"
 msgstr ""
 
@@ -998,7 +1860,7 @@ msgstr ""
 msgid "Masjid Name"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:277 public/class-itmms-public.php:182 public/class-itmms-public.php:743
+#: admin/assets/js/modules/docs.js:415 public/class-itmms-public.php:356 public/class-itmms-public.php:931
 msgid "Masjid Notices"
 msgstr ""
 
@@ -1010,36 +1872,68 @@ msgstr ""
 msgid "MasjidOS"
 msgstr ""
 
-#: includes/class-itmms-installer.php:70
+#: includes/class-itmms-installer.php:73
 msgid "MasjidOS - Activation Error"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:227
+msgid "MasjidOS > Duas Library"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:215
+msgid "MasjidOS calculation timezone (%1$s) does not match your WordPress site settings timezone (%2$s). This can cause widget countdown calculations to be incorrect. Please align them."
 msgstr ""
 
 #: admin/assets/js/modules/docs.js:25
 msgid "MasjidOS Documentation"
 msgstr ""
 
-#: includes/class-itmms-installer.php:63
+#: admin/assets/js/block-editor.js:160 admin/assets/js/block-editor.js:230
+msgid "MasjidOS Islamic Calendar"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:14 admin/assets/js/block-editor.js:141
+msgid "MasjidOS Prayer Times"
+msgstr ""
+
+#: includes/class-itmms-installer.php:66
 msgid "MasjidOS requires PHP 7.4 or higher."
 msgstr ""
 
-#: includes/class-itmms-installer.php:59
+#: includes/class-itmms-installer.php:62
 msgid "MasjidOS requires WordPress 6.0 or higher."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:423
+#: includes/class-itmms-duas-azkar.php:139
+msgid "Master supplication for forgiveness"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:617
 msgid "Maximum limit is 20"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:373
+#: admin/assets/js/modules/docs.js:564
 msgid "May"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:143 public/class-itmms-public.php:567
+#: includes/class-itmms-duas-azkar.php:25
+msgid "Meaning"
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:143 public/class-itmms-public.php:741
 msgid "Method"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:173
+#: admin/assets/js/modules/settings.js:226
+msgid "Method tip:"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:232
 msgid "Minutes, -60 to +60"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:316
+msgid "Mobile view"
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:101
@@ -1052,55 +1946,71 @@ msgstr[1] ""
 msgid "Module Manager"
 msgstr ""
 
-#: admin/assets/js/app.js:75 admin/assets/js/app.js:791
+#: admin/assets/js/app.js:80 admin/assets/js/app.js:972
 msgid "Modules"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:333 public/class-itmms-public.php:700
+#: admin/assets/js/modules/docs.js:494 admin/assets/js/modules/docs.js:506 public/class-itmms-public.php:874
 msgid "Month"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:338
+#: admin/assets/js/modules/docs.js:499 admin/assets/js/modules/docs.js:510
 msgid "Month navigation"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:100
+#: admin/assets/js/modules/docs.js:137 admin/assets/js/modules/docs.js:198
 msgid "Month uses 1 to 12"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:106
+#: admin/assets/js/modules/docs.js:143
 msgid "Monthly Compact Design"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:289
-msgid "Monthly prayer timetable"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:262 public/class-itmms-public.php:119 public/class-itmms-public.php:694
+#: admin/assets/js/modules/docs.js:370 public/class-itmms-public.php:141 public/class-itmms-public.php:868
 msgid "Monthly Prayer Timetable"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:102
+#: admin/assets/js/modules/docs.js:139
 msgid "Monthly Table Design"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:91
+#: admin/assets/js/modules/docs.js:122 admin/assets/js/modules/features.js:52
 msgid "Monthly Timetable"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:256
+#: admin/assets/js/modules/docs.js:364
 msgid "Monthly timetable attributes"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:330
+#: admin/assets/js/modules/docs.js:491
 msgid "Monthly Timetable Generator"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:203 public/class-itmms-public.php:477
+#: admin/assets/js/modules/docs.js:425
+msgid "More Gutenberg blocks"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:426
+msgid "More TV display layouts"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Morning"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:215
+msgid "Morning Azkar"
+msgstr ""
+
+#: includes/class-itmms-events.php:484
+msgid "Mosque"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:307 public/class-itmms-public.php:651
 msgid "Mosque Board"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:332
+#: admin/assets/js/modules/docs.js:493
 msgid "Mosque Board (Pro)"
 msgstr ""
 
@@ -1112,28 +2022,64 @@ msgstr ""
 msgid "Mosque calendar events"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:198 public/class-itmms-public.php:394
+#: admin/assets/js/modules/docs.js:302 public/class-itmms-public.php:568
 msgid "Mosque Display"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:201 public/class-itmms-public.php:438
+#: includes/class-itmms-events.php:539
+msgid "Mosque Main Hall"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:305 public/class-itmms-public.php:612
 msgid "Mosque Notice"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:276
+msgid "Mosque TV Display Link"
 msgstr ""
 
 #: includes/class-itmms-roles.php:61
 msgid "Muazzin"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:45
+#: includes/class-itmms-hijri.php:121
+msgid "Muharram"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:312 includes/class-itmms-duas-azkar.php:330
+msgid "Muslim"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:54 includes/class-itmms-prayer-times.php:399
 msgid "Muslim World League"
 msgstr ""
 
-#: public/class-itmms-public.php:430
+#: admin/assets/js/modules/docs.js:692
+msgid "Names of Allah shortcode attributes"
+msgstr ""
+
+#: public/class-itmms-public.php:604
 msgid "Narrow Jumuah card for sidebars and mobile-first sections."
 msgstr ""
 
-#: public/class-itmms-public.php:386
+#: public/class-itmms-public.php:560
 msgid "Narrow prayer table for sidebars and smaller sections."
+msgstr ""
+
+#: includes/class-itmms-education.php:26
+msgid "New Article"
+msgstr ""
+
+#: includes/class-itmms-education.php:64
+msgid "New Category Name"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:53
+msgid "New Dua"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:82
+msgid "New Dua Category Name"
 msgstr ""
 
 #: admin/assets/js/modules/events.js:34
@@ -1152,20 +2098,28 @@ msgstr ""
 msgid "New Notice"
 msgstr ""
 
-#: public/class-itmms-public.php:699
+#: public/class-itmms-public.php:873
 msgid "Next month"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:93 public/class-itmms-public.php:563
+#: admin/assets/js/modules/dashboard.js:93 public/class-itmms-public.php:737
 msgid "Next Prayer"
 msgstr ""
 
-#: public/class-itmms-public.php:225
+#: public/class-itmms-public.php:399
 msgid "No active notices"
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:89
 msgid "No active notices. Add one from the Notices screen."
+msgstr ""
+
+#: includes/class-itmms-education.php:32
+msgid "No articles found in Trash."
+msgstr ""
+
+#: includes/class-itmms-education.php:31
+msgid "No articles found."
 msgstr ""
 
 #: admin/assets/js/modules/events.js:58
@@ -1180,6 +2134,14 @@ msgstr ""
 msgid "No expiry"
 msgstr ""
 
+#: admin/assets/js/modules/docs.js:212
+msgid "No external API required"
+msgstr ""
+
+#: public/templates/khutbah-archive.php:17
+msgid "No khutbahs found."
+msgstr ""
+
 #: admin/assets/js/modules/events.js:56
 msgid "No Location"
 msgstr ""
@@ -1188,43 +2150,55 @@ msgstr ""
 msgid "No notices yet. Publish the first update from the editor."
 msgstr ""
 
-#: admin/assets/js/app.js:433 admin/assets/js/modules/settings.js:136
+#: admin/assets/js/app.js:526 admin/assets/js/modules/settings.js:177
 msgid "No photo"
 msgstr ""
 
-#: public/class-itmms-public.php:277
+#: public/class-itmms-public.php:451
 msgid "No upcoming events"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:144 admin/assets/js/block-editor.js:233
+msgid "None"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:118
+msgid "Normal"
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:129 admin/assets/js/modules/dashboard.js:132 admin/assets/js/modules/dashboard.js:51
 msgid "Not set"
 msgstr ""
 
-#: admin/assets/js/modules/announcements.js:74 admin/assets/js/modules/dashboard.js:88 public/class-itmms-public.php:744
+#: admin/assets/js/modules/announcements.js:74 admin/assets/js/modules/dashboard.js:88 public/class-itmms-public.php:932
 msgid "Notice"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:252
+msgid "Notice Banner"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:47
 msgid "Notice library"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:146 public/class-itmms-public.php:506
+#: admin/assets/js/modules/docs.js:237 public/class-itmms-public.php:680
 msgid "Notice List"
 msgstr ""
 
-#: includes/class-itmms-announcements.php:195 includes/class-itmms-rest.php:409
+#: includes/class-itmms-announcements.php:195 includes/class-itmms-rest.php:745
 msgid "Notice not found."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:78
+#: admin/assets/js/modules/docs.js:109
 msgid "Notice Pill"
 msgstr ""
 
-#: admin/assets/js/app.js:371
+#: admin/assets/js/app.js:382
 msgid "Notice published."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:152 public/class-itmms-public.php:511
+#: admin/assets/js/modules/docs.js:243 public/class-itmms-public.php:685
 msgid "Notice Ticker"
 msgstr ""
 
@@ -1232,27 +2206,55 @@ msgstr ""
 msgid "Notice title is required."
 msgstr ""
 
-#: admin/assets/js/app.js:371
+#: admin/assets/js/app.js:382
 msgid "Notice updated."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:343
+#: admin/assets/js/modules/docs.js:534
 msgid "Notice Widget Generator"
 msgstr ""
 
-#: admin/assets/js/app.js:73 admin/assets/js/app.js:789 admin/assets/js/modules/docs.js:33
+#: admin/assets/js/app.js:76 admin/assets/js/app.js:969 admin/assets/js/modules/docs.js:35
 msgid "Notices"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:379
+#: admin/assets/js/modules/features.js:114
+msgid "Notices Widget"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:570
 msgid "November"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:52 public/class-itmms-public.php:565
+#: admin/assets/js/modules/dashboard.js:52 public/class-itmms-public.php:739
 msgid "Now"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:378
+#: admin/assets/js/modules/settings.js:122
+msgid "Number of seconds to display each announcement (3 to 30 seconds)."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:326 includes/class-itmms-duas-azkar.php:328
+msgid "O Allah, I ask You from Your bounty."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:362 includes/class-itmms-duas-azkar.php:364
+msgid "O Allah, make it beneficial rain."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:308 includes/class-itmms-duas-azkar.php:310
+msgid "O Allah, open for me the doors of Your mercy."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:146
+msgid "O Allah, You are my Lord. There is no god but You. You created me and I am Your servant."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:164
+msgid "O Allah, You are Pardoning and You love to pardon, so pardon me."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:569
 msgid "October"
 msgstr ""
 
@@ -1260,20 +2262,72 @@ msgstr ""
 msgid "Ongoing"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:161
+#: admin/assets/js/modules/docs.js:94
+msgid "Open /masjidos-display/ on the site to show a fullscreen mosque board with prayer times, Iqamah, Hijri date, Jumuah, and notices."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:281
+msgid "Open Display"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:202
 msgid "Open Google Maps"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:155
+#: admin/assets/js/modules/settings.js:196
 msgid "Open Google Maps and search your masjid name or address."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:312 admin/assets/js/modules/docs.js:324 admin/assets/js/modules/docs.js:336 admin/assets/js/modules/docs.js:350 admin/assets/js/modules/docs.js:361
+#: admin/assets/js/modules/docs.js:82
+msgid "Open MasjidOS > Features to browse every public widget, change options, copy the shortcode, and open a live preview."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:326
+msgid "Open MasjidOS > Features to preview widgets before adding them to a public page."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:277
+msgid "Open this URL on your mosque TV, monitor, or display screen to show a beautiful fullscreen board with real-time clock, prayer table, countdown, and announcements."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:327
+msgid "Open TV Display"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:275
+msgid "Open TV Screen"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:254
+msgid "Optional Arabic display title."
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:253
+msgid "Optional Bangla display title."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:473 admin/assets/js/modules/docs.js:485 admin/assets/js/modules/docs.js:497 admin/assets/js/modules/docs.js:509 admin/assets/js/modules/docs.js:525 admin/assets/js/modules/docs.js:541 admin/assets/js/modules/docs.js:552
 msgid "Optional custom title"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:89
+#: includes/class-itmms-duas-library.php:262
+msgid "Optional pronunciation audio URL."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:106
 msgid "Optional public note, for example: Please arrive early."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:440
+msgid "Optional URL override for display labels."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:441
+msgid "Optional URL override for large screens."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:439
+msgid "Optional URL override, for example /masjidos-display/?theme=light."
 msgstr ""
 
 #: admin/assets/js/modules/events.js:39
@@ -1284,47 +2338,75 @@ msgstr ""
 msgid "Optional. Uses the same timezone."
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:222
+#: admin/assets/js/modules/settings.js:297
 msgid "Organized setup panels for masjid profile, prayer times, Iqamah, and Jumuah."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:110
+msgid "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire."
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:128
+msgid "Our Lord, we have wronged ourselves. If You do not forgive us and have mercy on us, we will surely be among the losers."
 msgstr ""
 
 #: admin/assets/js/modules/docs.js:29
 msgid "Overview"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:63
+#: admin/assets/js/modules/docs.js:69
 msgid "Pages > Add New, add a Shortcode block, paste the shortcode, then publish."
+msgstr ""
+
+#: includes/class-itmms-education.php:59
+msgid "Parent Category"
+msgstr ""
+
+#: includes/class-itmms-education.php:60
+msgid "Parent Category:"
 msgstr ""
 
 #: admin/assets/js/modules/events.js:68
 msgid "Past"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:158
+#: admin/assets/js/modules/settings.js:199
 msgid "Paste the first number into Latitude and the second number into Longitude."
 msgstr ""
 
-#: public/class-itmms-public.php:745
+#: public/class-itmms-public.php:933
 msgid "Pause"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:154
+#: admin/assets/js/modules/docs.js:245
 msgid "Pauses on hover and respects reduced-motion settings"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:290
-msgid "PDF export for notice boards"
+#: admin/assets/js/modules/docs.js:428
+msgid "PDF export for monthly timetables"
 msgstr ""
 
-#: public/class-itmms-public.php:746
+#: admin/assets/js/modules/docs.js:321
+msgid "Pick the method used by your local Islamic authority. For Bangladesh, Karachi + Hanafi is a sensible starting point."
+msgstr ""
+
+#: public/class-itmms-public.php:934 public/templates/audio-quran.php:13
 msgid "Play"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:64
+#: admin/assets/js/modules/features.js:119
+msgid "Popup Modal"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:256
+msgid "Popup Notice"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:70
 msgid "Post or Article"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:64
+#: admin/assets/js/modules/docs.js:70
 msgid "Posts > Add New, place the shortcode where the prayer widget should appear."
 msgstr ""
 
@@ -1332,7 +2414,11 @@ msgstr ""
 msgid "Prayer"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:42
+#: admin/assets/js/modules/docs.js:96
+msgid "Prayer Block"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:47
 msgid "Prayer Calculation"
 msgstr ""
 
@@ -1348,51 +2434,55 @@ msgstr ""
 msgid "Prayer Setup"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:228
+#: admin/assets/js/modules/docs.js:335
 msgid "Prayer shortcode attributes"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:63
+#: admin/assets/js/modules/settings.js:80
 msgid "Prayer Time Adjustments"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:230 includes/class-itmms-settings.php:138 public/class-itmms-public.php:51 public/class-itmms-public.php:562
+#: admin/assets/js/modules/settings.js:48
+msgid "Prayer Time Source"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:22 admin/assets/js/modules/docs.js:337 includes/class-itmms-settings.php:151 public/class-itmms-public.php:1115 public/class-itmms-public.php:69 public/class-itmms-public.php:736
 msgid "Prayer Times"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:287
-msgid "Prayer times block/widget presets"
-msgstr ""
-
-#: admin/assets/js/modules/docs.js:308
+#: admin/assets/js/modules/docs.js:469
 msgid "Prayer Times Generator"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:85
+#: admin/assets/js/modules/docs.js:116 admin/assets/js/modules/features.js:35
 msgid "Prayer Times Widget"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:197 public/class-itmms-public.php:389
+#: admin/assets/js/modules/docs.js:301 public/class-itmms-public.php:563
 msgid "Premium Card"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:202 public/class-itmms-public.php:472
+#: admin/assets/js/modules/docs.js:306 public/class-itmms-public.php:646
 msgid "Premium Print"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:332
+#: admin/assets/js/modules/docs.js:493
 msgid "Premium Print (Pro)"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:200 public/class-itmms-public.php:433
+#: admin/assets/js/modules/docs.js:304 public/class-itmms-public.php:607
 msgid "Premium Sermon"
 msgstr ""
 
-#: public/class-itmms-public.php:698
+#: admin/assets/js/modules/docs.js:257
+msgid "Presents notice inside a modal popup overlay"
+msgstr ""
+
+#: public/class-itmms-public.php:872
 msgid "Previous month"
 msgstr ""
 
-#: public/class-itmms-public.php:704
+#: public/class-itmms-public.php:878
 msgid "Print"
 msgstr ""
 
@@ -1404,28 +2494,40 @@ msgstr ""
 msgid "Priority %s"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:104
+#: admin/assets/js/modules/docs.js:141
 msgid "Pro can add more monthly designs without changing this shortcode system"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:194
+#: admin/assets/js/modules/docs.js:298
 msgid "Pro design presets"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:94
+#: admin/assets/js/modules/docs.js:85
+msgid "Pro-safe Designs"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:129
 msgid "Profile"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:99
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Protection"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:135
 msgid "Public"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:107
+#: admin/assets/js/modules/settings.js:144
 msgid "Public Options"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:107
+#: admin/assets/js/modules/settings.js:144
 msgid "Public transparency reports"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:228
+msgid "Publish a dua to include it in the public widget"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:35
@@ -1436,7 +2538,7 @@ msgstr ""
 msgid "Publish Notice"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:221
+#: admin/assets/js/modules/docs.js:328
 msgid "Publish Shortcode"
 msgstr ""
 
@@ -1448,7 +2550,11 @@ msgstr ""
 msgid "Published and in schedule"
 msgstr ""
 
-#: public/class-itmms-public.php:570
+#: admin/assets/js/modules/settings.js:59 includes/class-itmms-prayer-times.php:424
+msgid "Qatar"
+msgstr ""
+
+#: public/class-itmms-public.php:744
 msgid "Qibla"
 msgstr ""
 
@@ -1456,27 +2562,92 @@ msgstr ""
 msgid "Qibla Direction"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:206 public/class-itmms-public.php:521
+#: includes/class-itmms-duas-azkar.php:114
+msgid "Quran 2:201"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:204
+msgid "Quran 3:173"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:348
+msgid "Quran 43:13"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:132
+msgid "Quran 7:23"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:651
+msgid "Quran Verse"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:674 admin/assets/js/modules/features.js:172 public/class-itmms-public.php:1515
+msgid "Quran Verse of the Day"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:672
+msgid "Quran Verse shortcode attributes"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Quranic"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:123
+msgid "Rabi al-awwal"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:124
+msgid "Rabi al-thani"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Rain"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:127
+msgid "Rajab"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:129
+msgid "Ramadan"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:310 public/class-itmms-public.php:695
 msgid "Ramadan Banner"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:346
+#: admin/assets/js/modules/docs.js:537
 msgid "Ramadan Banner (Pro)"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:204 public/class-itmms-public.php:482
+#: admin/assets/js/modules/docs.js:308 public/class-itmms-public.php:656
 msgid "Ramadan Monthly"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:332
+#: admin/assets/js/modules/docs.js:493
 msgid "Ramadan Monthly (Pro)"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:199 public/class-itmms-public.php:399
+#: public/templates/announcements.php:35
+msgid "Ramadan Mubarak"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:303 public/class-itmms-public.php:573
 msgid "Ramadan Special"
 msgstr ""
 
-#: public/class-itmms-public.php:508
+#: includes/class-itmms-duas-azkar.php:49
+msgid "Read"
+msgstr ""
+
+#. translators: %d: number of repetitions
+#: includes/class-itmms-duas-azkar.php:47
+msgid "Read %d times"
+msgstr ""
+
+#: public/class-itmms-public.php:682
 msgid "Readable public notice board."
 msgstr ""
 
@@ -1484,31 +2655,63 @@ msgstr ""
 msgid "Recent announcements"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:213
+#: admin/assets/js/modules/docs.js:317
 msgid "Recommended setup checklist"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:36
+#: admin/assets/js/modules/docs.js:609
+msgid "Recurring Jumuah automatically calculated and added dynamically"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:39
 msgid "Reference"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:141
+#: includes/class-itmms-duas-library.php:260
+msgid "Reference such as Quran 2:201 or Bukhari."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:652 admin/assets/js/modules/docs.js:656
+msgid "Refreshes every day automatically"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:182
 msgid "Remove"
 msgstr ""
 
-#: admin/assets/js/modules/shared.js:120
+#: includes/class-itmms-duas-library.php:304
+msgid "Repeat"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:261
+msgid "Repeat Count"
+msgstr ""
+
+#: admin/assets/js/modules/shared.js:121
 msgid "Request failed"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:156
+#: includes/class-itmms-duas-azkar.php:51
+msgid "Reset"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:50
+msgid "Reset counter"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:197
 msgid "Right-click the exact masjid location on the map."
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:109
+#: includes/class-itmms-hijri.php:122
+msgid "Safar"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:146
 msgid "Save Settings"
 msgstr ""
 
-#: admin/assets/js/app.js:832
+#: admin/assets/js/app.js:1013
 msgid "Saved"
 msgstr ""
 
@@ -1516,7 +2719,11 @@ msgstr ""
 msgid "Saved preference"
 msgstr ""
 
-#: admin/assets/js/app.js:315 admin/assets/js/app.js:357 admin/assets/js/app.js:811
+#: admin/assets/js/modules/docs.js:258
+msgid "Saves dismissal status in session storage to avoid repeating"
+msgstr ""
+
+#: admin/assets/js/app.js:326 admin/assets/js/app.js:368 admin/assets/js/app.js:992
 msgid "Saving..."
 msgstr ""
 
@@ -1532,215 +2739,399 @@ msgstr ""
 msgid "Scheduled events"
 msgstr ""
 
-#: includes/class-itmms-settings.php:139
+#: includes/class-itmms-settings.php:152
 msgid "Scheduled notices, public list, ticker"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:209 admin/assets/js/modules/settings.js:83 public/class-itmms-public.php:640
+#: admin/assets/js/modules/features.js:115
+msgid "Scrolling or list-style mosque announcements with priority, types, and expiry dates."
+msgstr ""
+
+#: public/templates/khutbah-archive.php:12
+msgid "Search"
+msgstr ""
+
+#: includes/class-itmms-education.php:30
+msgid "Search Articles"
+msgstr ""
+
+#: includes/class-itmms-education.php:57
+msgid "Search Categories"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:77
+msgid "Search Dua Categories"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:55
+msgid "Search Duas"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:73
+msgid "Search for MasjidOS blocks when you prefer a block instead of manually pasting a shortcode."
+msgstr ""
+
+#: public/templates/khutbah-archive.php:11
+msgid "Search khutbahs (topic, khatib)..."
+msgstr ""
+
+#: admin/assets/js/modules/features.js:161
+msgid "Searchable public archive list of Friday khutbah details, khatibs, topics, and downloadable/playable audio files."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:100 admin/assets/js/modules/settings.js:268 public/class-itmms-public.php:814
 msgid "Second Jumuah"
 msgstr ""
 
-#: admin/assets/js/app.js:736
+#: includes/class-itmms-duas-azkar.php:121
+msgid "Seeking forgiveness"
+msgstr ""
+
+#: admin/assets/js/app.js:916
 msgid "Select"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:138
+#: includes/class-itmms-duas-library.php:121 includes/class-itmms-duas-library.php:142
+msgid "Select Audio"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:179
 msgid "Select from Media Library or paste image URL"
 msgstr ""
 
-#: admin/assets/js/app.js:497
+#: admin/assets/js/app.js:590
 msgid "Select Khatib Photo"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:140
+#: admin/assets/js/modules/settings.js:181
 msgid "Select Photo"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:273
+#: public/templates/audio-quran.php:12
+msgid "Select Surah"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:411
 msgid "Selects a free notice design. Pro designs are supplied by the Pro plugin."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:231
+#: admin/assets/js/modules/docs.js:397
+msgid "Selects the free design preset."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:338
 msgid "Selects the free design preset. Pro adds more designs from the Pro plugin."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:246
+#: admin/assets/js/modules/docs.js:354
 msgid "Selects the free Jumuah design preset. Pro can add more designs from the Pro plugin."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:437
+#: admin/assets/js/modules/docs.js:631
 msgid "Selects the layout style."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:260
+#: admin/assets/js/modules/docs.js:368
 msgid "Selects the monthly timetable design. Pro designs are rendered by the Pro plugin."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:377
+#: admin/assets/js/modules/docs.js:568
 msgid "September"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:216
+#: admin/assets/js/modules/docs.js:320
 msgid "Set Coordinates"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:80
+#: admin/assets/js/modules/settings.js:97
 msgid "Set Friday sessions, khatib profile, topic, language, and public notice."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:219
+#: admin/assets/js/modules/docs.js:324
 msgid "Set Iqamah Times"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:72
+#: admin/assets/js/modules/settings.js:89
 msgid "Set jamaat start times shown on the dashboard and public prayer widget."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:220
+#: admin/assets/js/modules/docs.js:325
 msgid "Set Jumuah Details"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:215
+#: admin/assets/js/modules/docs.js:319
 msgid "Set Timezone"
 msgstr ""
 
-#: admin/assets/js/app.js:76 admin/assets/js/app.js:792 admin/assets/js/modules/settings.js:222
+#: admin/assets/js/app.js:81 admin/assets/js/app.js:973 admin/assets/js/modules/settings.js:297
 msgid "Settings"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:128
+msgid "Shaban"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:150 includes/class-itmms-duas-azkar.php:52 public/templates/hadith.php:11 public/templates/quran-verse.php:11
+msgid "Share"
+msgstr ""
+
+#: includes/class-itmms-hijri.php:130
+msgid "Shawwal"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:84
+msgid "Shortcode Generators"
 msgstr ""
 
 #: admin/assets/js/modules/docs.js:25
 msgid "Shortcodes, setup notes, and usage recipes"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:161
+#: admin/assets/js/modules/docs.js:659
+msgid "Show 99 Names of Allah (Asmaul Husna) in a responsive grid."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:260
 msgid "Show a cleaner list without start dates."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:98
+#: admin/assets/js/modules/docs.js:210
+msgid "Show a curated set of daily duas and azkar on any public page."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:197
+msgid "Show a fixed Gregorian month while still displaying Hijri dates inside each day."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:135
 msgid "Show a fixed month and year timetable."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:146
+#: admin/assets/js/modules/docs.js:187
+msgid "Show a Hijri + Gregorian calendar with Islamic dates, holy days, and mosque events."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:237
 msgid "Show active notices as a readable public notice board."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:351
+#: admin/assets/js/modules/docs.js:529 admin/assets/js/modules/features.js:90
+msgid "Show Audio Button"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:108
+msgid "Show Calculations Meta"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:193
+msgid "Show calendar labels and Hijri month names in Bangla."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:527 admin/assets/js/modules/features.js:88
+msgid "Show Counter"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:542
 msgid "Show Date"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:170
+#: admin/assets/js/modules/docs.js:269
 msgid "Show Friday khutbah and jamaat time on any public page."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:315 admin/assets/js/modules/docs.js:337
+#: admin/assets/js/modules/docs.js:476 admin/assets/js/modules/docs.js:498 admin/assets/js/modules/features.js:41 admin/assets/js/modules/features.js:57
 msgid "Show Iqamah"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:325
+#: admin/assets/js/block-editor.js:113
+msgid "Show Iqamah Times"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:284
+msgid "Show Jumuah khutbah archive list with search and date filters."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:486
 msgid "Show Khatib & Meta"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:314
+#: admin/assets/js/modules/docs.js:475
 msgid "Show Meta"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:185
+#: admin/assets/js/modules/docs.js:215
+msgid "Show only duas suitable for morning remembrance."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:289
 msgid "Show only the public Jumuah session times and header."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:124
+#: admin/assets/js/modules/docs.js:161
 msgid "Show prayer names and widget labels in Bangla."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:313
+#: admin/assets/js/block-editor.js:103 admin/assets/js/modules/docs.js:474 admin/assets/js/modules/features.js:42
 msgid "Show Qibla"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:91
+#: admin/assets/js/modules/docs.js:528 admin/assets/js/modules/features.js:89
+msgid "Show Share Button"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:526
+msgid "Show Source"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:122
 msgid "Show the full prayer timetable for the current month."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:181
+#: admin/assets/js/modules/docs.js:280
 msgid "Show the Jumuah widget labels in Bangla."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:106
+#: admin/assets/js/modules/docs.js:143
 msgid "Show the month as day cards instead of a wide table."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:415
+#: admin/assets/js/modules/docs.js:606
 msgid "Show upcoming community gatherings, lectures, and special prayers."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:258
+#: admin/assets/js/modules/docs.js:256
+msgid "Show urgent announcements inside a dismissible popup window."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:223
+msgid "Show widget labels and meanings in Bangla."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:381
+msgid "Shows a specific Gregorian month with Hijri dates inside the grid."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:366
 msgid "Shows a specific Gregorian month."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:259
+#: admin/assets/js/modules/docs.js:367 admin/assets/js/modules/docs.js:382
 msgid "Shows a specific Gregorian year."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:88
+#: admin/assets/js/modules/docs.js:402
+msgid "Shows audio buttons when an item has an audio URL."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:611
+msgid "Shows dynamic X days remaining reminder badges"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:189
+msgid "Shows mosque events on matching days"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:119
 msgid "Shows next prayer countdown"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:172
+#: admin/assets/js/modules/docs.js:271
 msgid "Shows one or two Jumuah sessions"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:125
+#: admin/assets/js/modules/docs.js:162
 msgid "Shows one prayer name only"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:236
+#: admin/assets/js/modules/docs.js:343
 msgid "Shows or hides jamaat/Iqamah times."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:249
+#: admin/assets/js/modules/docs.js:357
 msgid "Shows or hides khatib and location details."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:234
+#: admin/assets/js/modules/docs.js:400
+msgid "Shows or hides local recitation counters."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:341
 msgid "Shows or hides method, Asr, and timezone details."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:278
+#: admin/assets/js/modules/docs.js:416
 msgid "Shows or hides notice start dates."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:264
+#: admin/assets/js/modules/docs.js:385
+msgid "Shows or hides reload-free calendar controls."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:372
 msgid "Shows or hides reload-free month and year controls."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:233
+#: admin/assets/js/modules/docs.js:401
+msgid "Shows or hides share buttons."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:399
+msgid "Shows or hides source labels."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:344
+msgid "Shows or hides the Hijri date in the widget header."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:340
 msgid "Shows or hides the Qibla card."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:86
+#: admin/assets/js/modules/docs.js:117
 msgid "Shows today's prayer times"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:175
+msgid "Simple daily dhikr"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:61 includes/class-itmms-prayer-times.php:434
+msgid "Singapore"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:41 admin/assets/js/modules/events.js:38
 msgid "site timezone"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:107
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Sleep"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:117
+msgid "Small"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:144
 msgid "Small public-facing switches for transparency and display preferences."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:149
+#: admin/assets/js/modules/docs.js:240
 msgid "Sorted by priority and start date"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:418
-msgid "Sorted chronologically by event start date"
+#: includes/class-itmms-duas-azkar.php:26 includes/class-itmms-duas-library.php:260 includes/class-itmms-duas-library.php:305
+msgid "Source"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:98
+#: admin/assets/js/modules/docs.js:197
+msgid "Specific Calendar Month"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:135
 msgid "Specific Month"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:52
+#: admin/assets/js/modules/settings.js:68
 msgid "Standard"
 msgstr ""
 
@@ -1752,15 +3143,31 @@ msgstr ""
 msgid "Starts %s"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:134
+#: admin/assets/js/modules/docs.js:203
+msgid "Still shows Hijri dates and event markers"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:175
 msgid "Still shows Qibla if qibla is enabled"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:36 admin/assets/js/modules/dashboard.js:60 admin/assets/js/modules/settings.js:65
+#: admin/assets/js/modules/docs.js:664
+msgid "Stream high quality Surah recitations directly"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:261
+msgid "Suggested number of times to recite."
+msgstr ""
+
+#: admin/assets/js/modules/dashboard.js:36 admin/assets/js/modules/dashboard.js:60 admin/assets/js/modules/settings.js:82
 msgid "Sunrise"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:179
+#: admin/assets/js/modules/docs.js:131
+msgid "Supports Auto API (Aladhan.com) integration for city-based automatic timing retrieval with robust offline fallback"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:278
 msgid "Supports language=\"bn\""
 msgstr ""
 
@@ -1768,31 +3175,39 @@ msgstr ""
 msgid "System Health"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:332 public/class-itmms-public.php:462
+#: admin/assets/js/modules/docs.js:493 public/class-itmms-public.php:636
 msgid "Table"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:230 admin/assets/js/modules/docs.js:248 admin/assets/js/modules/docs.js:262 admin/assets/js/modules/docs.js:277 admin/assets/js/modules/docs.js:436
+#: public/templates/prayer-times.php:67
+msgid "Tap to point live"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:62 includes/class-itmms-prayer-times.php:439
+msgid "Tehran"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:337 admin/assets/js/modules/docs.js:356 admin/assets/js/modules/docs.js:370 admin/assets/js/modules/docs.js:384 admin/assets/js/modules/docs.js:394 admin/assets/js/modules/docs.js:415 admin/assets/js/modules/docs.js:630 admin/assets/js/modules/docs.js:642 admin/assets/js/modules/docs.js:674 admin/assets/js/modules/docs.js:684 admin/assets/js/modules/docs.js:694 admin/assets/js/modules/docs.js:704
 msgid "Text"
 msgstr ""
 
-#: includes/class-itmms-events.php:175
+#: includes/class-itmms-events.php:254
 msgid "The event could not be created."
 msgstr ""
 
-#: includes/class-itmms-rest.php:473
+#: includes/class-itmms-rest.php:809
 msgid "The event could not be deleted."
 msgstr ""
 
-#: includes/class-itmms-events.php:216
+#: includes/class-itmms-events.php:295
 msgid "The event could not be updated."
 msgstr ""
 
-#: includes/class-itmms-events.php:163 includes/class-itmms-events.php:203
+#: includes/class-itmms-events.php:242 includes/class-itmms-events.php:282
 msgid "The event end time must be after its start time."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:195
+#: admin/assets/js/modules/docs.js:299
 msgid "The free plugin only shows these as available in MasjidOS Pro. The actual Pro design code ships from the Pro plugin, not from this free plugin."
 msgstr ""
 
@@ -1800,7 +3215,7 @@ msgstr ""
 msgid "The notice could not be created."
 msgstr ""
 
-#: includes/class-itmms-rest.php:413
+#: includes/class-itmms-rest.php:749
 msgid "The notice could not be deleted."
 msgstr ""
 
@@ -1812,60 +3227,80 @@ msgstr ""
 msgid "The notice end date must be after its start date."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:244
+#: admin/assets/js/modules/docs.js:352
 msgid "The shortcode controls presentation only. Actual Friday data comes from Settings > Jumuah Settings."
 msgstr ""
 
-#: public/class-itmms-public.php:702
+#: public/class-itmms-public.php:876
 msgid "The timetable could not be loaded. Please try again."
 msgstr ""
 
-#: public/class-itmms-public.php:879
+#: admin/assets/js/modules/docs.js:436
+msgid "The TV Display is a URL, not a shortcode. Open it in a browser on your mosque screen."
+msgstr ""
+
+#: public/class-itmms-public.php:1067
 msgid "This announcement widget design is available in MasjidOS Pro."
 msgstr ""
 
-#: public/class-itmms-public.php:853
+#: public/class-itmms-public.php:1041
 msgid "This Jumuah widget design is available in MasjidOS Pro."
 msgstr ""
 
-#: public/class-itmms-public.php:866
+#: public/class-itmms-public.php:1054
 msgid "This monthly timetable design is available in MasjidOS Pro."
 msgstr ""
 
-#: public/class-itmms-public.php:840
+#: public/class-itmms-public.php:1028
 msgid "This prayer widget design is available in MasjidOS Pro."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:346
+#: admin/assets/js/modules/docs.js:537 admin/assets/js/modules/features.js:119
 msgid "Ticker"
 msgstr ""
 
-#: public/templates/events.php:13
+#: public/templates/events.php:15
 msgid "Time"
 msgstr ""
 
-#: public/class-itmms-public.php:697
+#: public/class-itmms-public.php:871
 msgid "Timetable month navigation"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:145 admin/assets/js/modules/dashboard.js:99 admin/assets/js/modules/settings.js:35 public/class-itmms-public.php:569
+#: admin/assets/js/modules/dashboard.js:145 admin/assets/js/modules/dashboard.js:99 admin/assets/js/modules/settings.js:35 public/class-itmms-public.php:743
 msgid "Timezone"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:168
+#: admin/assets/js/modules/settings.js:220
 msgid "Timezone matters:"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:160
+#: admin/assets/js/modules/settings.js:214
+msgid "Timezone Mismatch Warning:"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:201 admin/assets/js/modules/settings.js:283
 msgid "Tip:"
 msgstr ""
 
-#: admin/assets/js/modules/announcements.js:36 admin/assets/js/modules/docs.js:312 admin/assets/js/modules/docs.js:324 admin/assets/js/modules/docs.js:336 admin/assets/js/modules/docs.js:350 admin/assets/js/modules/docs.js:361
+#: includes/class-itmms-duas-azkar.php:168
+msgid "Tirmidhi"
+msgstr ""
+
+#: admin/assets/js/block-editor.js:192 admin/assets/js/block-editor.js:79 admin/assets/js/modules/announcements.js:36 admin/assets/js/modules/docs.js:473 admin/assets/js/modules/docs.js:485 admin/assets/js/modules/docs.js:497 admin/assets/js/modules/docs.js:509 admin/assets/js/modules/docs.js:525 admin/assets/js/modules/docs.js:541 admin/assets/js/modules/docs.js:552
 msgid "Title"
 msgstr ""
 
-#: public/templates/events.php:12
+#: admin/assets/js/block-editor.js:144 admin/assets/js/block-editor.js:233
+msgid "Title: "
+msgstr ""
+
+#: public/templates/events.php:14
 msgid "to"
+msgstr ""
+
+#: public/templates/events.php:20
+msgid "Today"
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:101
@@ -1876,15 +3311,15 @@ msgstr ""
 msgid "Toggle %s"
 msgstr ""
 
-#: admin/assets/js/app.js:83
+#: admin/assets/js/app.js:88
 msgid "Toggle menu"
 msgstr ""
 
-#: admin/assets/js/modules/dashboard.js:119 public/class-itmms-public.php:642
+#: admin/assets/js/modules/dashboard.js:119 public/class-itmms-public.php:816
 msgid "Topic"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:77
+#: admin/assets/js/modules/docs.js:108
 msgid "Topic & Language"
 msgstr ""
 
@@ -1892,24 +3327,92 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:425
+#: includes/class-itmms-duas-azkar.php:48
+msgid "Track recitation count"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:619
 msgid "Translate event labels and titles into Bangla."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:182
+#: admin/assets/js/modules/docs.js:281
 msgid "Translates widget title and labels"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:256
+msgid "Transliteration"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:523 admin/assets/js/modules/features.js:87
+msgid "Travel"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:337 includes/class-itmms-duas-azkar.php:339
+msgid "Travel supplication"
+msgstr ""
+
+#: includes/class-itmms-duas-azkar.php:193
+msgid "Trust in Allah"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:326
+msgid "Try Features Preview"
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:151
 msgid "Turn modules on only when your masjid needs them. Disabled modules stay light."
 msgstr ""
 
-#: admin/assets/js/modules/announcements.js:39 admin/assets/js/modules/docs.js:348
+#: admin/assets/js/modules/settings.js:123
+msgid "TV Custom Logo"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:94 admin/assets/js/modules/settings.js:134
+msgid "TV Display"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:220
+msgid "TV Display Mode"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:110
+msgid "TV Display Settings"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:515
+msgid "TV Display URL"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:435
+msgid "TV display URL options"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:116
+msgid "TV Font Size"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:95
+msgid "TV Settings"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:111
+msgid "TV Theme Style"
+msgstr ""
+
+#: admin/assets/js/modules/announcements.js:39 admin/assets/js/modules/docs.js:539
 msgid "Type"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:48
+#: admin/assets/js/modules/settings.js:57 includes/class-itmms-prayer-times.php:414
 msgid "Umm al-Qura, Makkah"
+msgstr ""
+
+#: admin/assets/js/app.js:475
+msgid "Unable to detect location. Please input coordinates manually."
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:317
+msgid "Uncategorized"
 msgstr ""
 
 #: admin/assets/js/modules/announcements.js:44
@@ -1920,8 +3423,20 @@ msgstr ""
 msgid "Upcoming"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:436 public/class-itmms-public.php:249 public/class-itmms-public.php:270
+#: admin/assets/js/modules/docs.js:630 public/class-itmms-public.php:423 public/class-itmms-public.php:444
 msgid "Upcoming Events"
+msgstr ""
+
+#: admin/assets/js/modules/features.js:130
+msgid "Upcoming mosque events list with date, time, location, and description."
+msgstr ""
+
+#: includes/class-itmms-education.php:62
+msgid "Update Category"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:80
+msgid "Update Dua Category"
 msgstr ""
 
 #: admin/assets/js/modules/events.js:42
@@ -1932,75 +3447,135 @@ msgstr ""
 msgid "Update Notice"
 msgstr ""
 
-#: admin/assets/js/modules/settings.js:143
+#: admin/assets/js/modules/settings.js:184
 msgid "Upload or choose an image from WordPress Media Library."
 msgstr ""
 
-#: admin/assets/js/modules/announcements.js:68 admin/assets/js/modules/announcements.js:74 admin/assets/js/modules/docs.js:348 public/class-itmms-public.php:751
+#: admin/assets/js/modules/announcements.js:68 admin/assets/js/modules/announcements.js:74 admin/assets/js/modules/docs.js:539 public/class-itmms-public.php:939
 msgid "Urgent"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:157
+#: admin/assets/js/modules/docs.js:248
 msgid "Urgent Notices Only"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:152
+#: admin/assets/js/modules/docs.js:438
+msgid "URL"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:243
 msgid "Use a compact moving strip in a homepage or header area."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:78
+#: admin/assets/js/modules/docs.js:219
+msgid "Use a narrow layout for sidebars and mobile-first sections."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:252
+msgid "Use a slim banner notice layout at page header or top."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:322
+msgid "Use Hijri Date Adjustment if your local moon-sighting calendar differs by one day."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:109
 msgid "Use Jumuah Notice for arrival notes, parking notes, or special Friday announcements."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:77
+#: admin/assets/js/modules/docs.js:108
 msgid "Use Khutbah Topic and Khutbah Language to show the Friday talk details publicly."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:218
+#: admin/assets/js/modules/docs.js:133
+msgid "Use minute adjustments to match your official masjid timetable"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:323
 msgid "Use Prayer Time Adjustments if the local committee timetable differs by a few minutes."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:119
+#: admin/assets/js/modules/docs.js:230
+msgid "Use Select Audio to choose pronunciation audio from the Media Library"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:111
+msgid "Use the Dua Categories panel to assign category keys such as morning, daily, food, sleep, or travel."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:84
+msgid "Use the Generators tab when you want a form-based shortcode builder with copy buttons."
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:227
+msgid "Use the method followed by your local masjid or Islamic authority. For Bangladesh, Karachi + Hanafi is a sensible starting point, then adjust minutes if your official timetable differs."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:83
+msgid "Use the preview buttons to compare desktop and mobile layouts before publishing a shortcode."
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:142
+msgid "Use this audio"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:156
 msgid "Use this in a sidebar, footer, or narrow homepage section."
 msgstr ""
 
-#: admin/assets/js/app.js:498
+#: admin/assets/js/app.js:591
 msgid "Use this photo"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:133
+#: admin/assets/js/modules/docs.js:174
 msgid "Use this when method/timezone details are not needed publicly."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:137
+#: admin/assets/js/modules/docs.js:178
 msgid "Use this when you only want calculated prayer times."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:129
+#: admin/assets/js/modules/docs.js:166
+msgid "Use this when you only want the Gregorian date in the prayer widget header."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:170
 msgid "Use this when you want a compact prayer table only."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:201
+msgid "Use this when you want a fixed embedded month."
 msgstr ""
 
 #: admin/assets/js/modules/dashboard.js:99
 msgid "Used across schedules"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:139
+#: admin/assets/js/modules/docs.js:180
 msgid "Useful before Iqamah times are finalized"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:99
+#: admin/assets/js/modules/docs.js:136
 msgid "Useful for archive pages"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:162
+#: admin/assets/js/modules/docs.js:217
+msgid "Useful for daily rotation sections"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:261
 msgid "Useful for evergreen notices"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:187
+#: admin/assets/js/modules/docs.js:199
+msgid "Useful for Ramadan, Eid, or event archive pages"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:291
 msgid "Useful for very simple pages"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:117
+#: admin/assets/js/modules/docs.js:154
 msgid "Useful when multiple masjid pages exist"
 msgstr ""
 
@@ -2008,54 +3583,90 @@ msgstr ""
 msgid "Uses %s."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:148
+#: admin/assets/js/modules/docs.js:239
 msgid "Uses published notices whose schedule is currently active"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:171
+#: admin/assets/js/modules/docs.js:191
+msgid "Uses the Hijri Date Adjustment from Settings > Calculation"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:270
 msgid "Uses the Jumuah Settings section"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:93
+#: admin/assets/js/modules/docs.js:124
 msgid "Uses your saved location, method, offsets, and timezone"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:95
+#: includes/class-itmms-education.php:28
+msgid "View Article"
+msgstr ""
+
+#: includes/class-itmms-duas-library.php:54
+msgid "View Dua"
+msgstr ""
+
+#: public/templates/quran-verse.php:12
+msgid "View Tafsir"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:327
+msgid "Visit /masjidos-display/ on your site if you need a fullscreen board for mosque TVs."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:126 admin/assets/js/modules/docs.js:190
 msgid "Visitors can switch month and year without reloading the page"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:285
+#: includes/class-itmms-events.php:536
+msgid "Weekly Friday congregational prayer and khutbah."
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:423
 msgid "What is coming next"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:61
+#: includes/class-itmms-duas-azkar.php:355 includes/class-itmms-duas-azkar.php:357
+msgid "When it rains"
+msgstr ""
+
+#: admin/assets/js/modules/docs.js:67
 msgid "Where to paste shortcodes"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:73
+#: admin/assets/js/modules/docs.js:104
 msgid "Where to set Jumuah data"
 msgstr ""
 
-#: public/class-itmms-public.php:425
+#: public/class-itmms-public.php:599
 msgid "Wide Jumuah card with khutbah, jamaat, and meta details."
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:65
+#: admin/assets/js/modules/docs.js:71
 msgid "Widget Area"
 msgstr ""
 
-#: admin/class-itmms-admin.php:212
+#: admin/assets/js/block-editor.js:77
+msgid "Widget Settings"
+msgstr ""
+
+#: admin/class-itmms-admin.php:256
 msgid "WordPress Dashboard"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:63
+#: admin/assets/js/modules/docs.js:69
 msgid "WordPress Page"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:127
+#: admin/assets/js/modules/docs.js:164
 msgid "Works with classic and compact designs"
 msgstr ""
 
-#: admin/assets/js/modules/docs.js:334 public/class-itmms-public.php:701
+#: admin/assets/js/modules/docs.js:495 admin/assets/js/modules/docs.js:507 public/class-itmms-public.php:875
 msgid "Year"
+msgstr ""
+
+#: admin/assets/js/modules/settings.js:283
+msgid "You can override theme, language, and font size in the URL directly, for example: "
 msgstr ""
