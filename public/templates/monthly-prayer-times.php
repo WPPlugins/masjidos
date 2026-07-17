@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 			<span><?php echo esc_html( $meta['location'] ?? get_bloginfo( 'name' ) ); ?></span>
 			<h2><?php echo esc_html( $atts['title'] ); ?></h2>
 			<p>
-				<span><?php echo esc_html( (string) ( $data['label'] ?? '' ) ); ?></span>
+				<span><?php echo esc_html( ITMMS_Hijri::format_label( (string) ( $data['label'] ?? '' ), $language ) ); ?></span>
 				<?php if ( ! empty( $hijri_range_label ) ) : ?>
 					<span><?php echo esc_html( $hijri_range_label ); ?></span>
 				<?php endif; ?>
@@ -25,17 +25,17 @@ defined( 'ABSPATH' ) || exit;
 				<button type="button" data-itmms-monthly-step="-1" aria-label="<?php echo esc_attr( $labels['previous'] ); ?>" title="<?php echo esc_attr( $labels['previous'] ); ?>">&#8249;</button>
 				<label>
 					<span class="screen-reader-text"><?php echo esc_html( $labels['month'] ); ?></span>
-					<select data-itmms-monthly-month aria-label="<?php echo esc_attr( $labels['month'] ); ?>" style="display: inline-block !important; -webkit-appearance: select !important; -moz-appearance: select !important; appearance: select !important; width: 100%; height: 36px; padding: 0 28px 0 10px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 6px; background: rgba(255, 255, 255, 0.1); color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;">
+					<select data-itmms-monthly-month aria-label="<?php echo esc_attr( $labels['month'] ); ?>">
 						<?php foreach ( $this->month_names( $language ) as $itmms_number => $itmms_name ) : ?>
-							<option value="<?php echo esc_attr( (string) $itmms_number ); ?>" <?php selected( $month, $itmms_number ); ?> style="display: block !important; background: #fff !important; color: var(--itmms-public-text, #111827) !important;"><?php echo esc_html( $itmms_name ); ?></option>
+							<option value="<?php echo esc_attr( (string) $itmms_number ); ?>" <?php selected( $month, $itmms_number ); ?>><?php echo esc_html( $itmms_name ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				</label>
 				<label>
 					<span class="screen-reader-text"><?php echo esc_html( $labels['year'] ); ?></span>
-					<select data-itmms-monthly-year aria-label="<?php echo esc_attr( $labels['year'] ); ?>" style="display: inline-block !important; -webkit-appearance: select !important; -moz-appearance: select !important; appearance: select !important; width: 100%; height: 36px; padding: 0 28px 0 10px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 6px; background: rgba(255, 255, 255, 0.1); color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;">
+					<select data-itmms-monthly-year aria-label="<?php echo esc_attr( $labels['year'] ); ?>">
 		<?php for ( $itmms_option_year = max( 1970, $year - 5 ); $itmms_option_year <= min( 2099, $year + 5 ); $itmms_option_year++ ) : ?>
-							<option value="<?php echo esc_attr( (string) $itmms_option_year ); ?>" <?php selected( $year, $itmms_option_year ); ?> style="display: block !important; background: #fff !important; color: var(--itmms-public-text, #111827) !important;"><?php echo esc_html( (string) $itmms_option_year ); ?></option>
+							<option value="<?php echo esc_attr( (string) $itmms_option_year ); ?>" <?php selected( $year, $itmms_option_year ); ?>><?php echo esc_html( ITMMS_Hijri::number( (string) $itmms_option_year, $language ) ); ?></option>
 						<?php endfor; ?>
 					</select>
 				</label>
@@ -46,14 +46,24 @@ defined( 'ABSPATH' ) || exit;
 			<p class="itmms-public-monthly__error" data-itmms-monthly-error role="status" hidden></p>
 		<?php endif; ?>
 	</div>
+	<div class="itmms-public-monthly__trust">
+		<?php foreach ( $trust_items as $itmms_trust_item ) : ?>
+			<?php if ( '' !== trim( (string) $itmms_trust_item[1] ) ) : ?>
+				<span><b><?php echo esc_html( (string) $itmms_trust_item[0] ); ?></b><?php echo esc_html( (string) $itmms_trust_item[1] ); ?></span>
+			<?php endif; ?>
+		<?php endforeach; ?>
+		<?php if ( ! empty( $trust_note ) ) : ?>
+			<p class="itmms-public-monthly__trust-note"><?php echo esc_html( (string) $trust_note ); ?></p>
+		<?php endif; ?>
+	</div>
 	<?php if ( 'compact' === $design ) : ?>
 		<div class="itmms-public-monthly__cards">
 			<?php foreach ( $data['days'] as $itmms_day ) : ?>
 				<?php $itmms_prayers = $this->indexed_prayers( (array) ( $itmms_day['prayers'] ?? [] ) ); ?>
-				<article class="itmms-public-monthly__card <?php echo (string) ( $itmms_day['date'] ?? '' ) === $today ? 'is-today' : ''; ?>">
+				<article class="itmms-public-monthly__card <?php echo (string) ( $itmms_day['date'] ?? '' ) === $today ? 'is-today' : ''; ?> <?php echo '5' === date_i18n( 'w', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ) ? 'is-friday' : ''; ?>">
 					<header>
 						<div>
-							<strong><?php echo esc_html( date_i18n( 'M j', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ) ); ?></strong>
+							<strong><?php echo esc_html( ITMMS_Hijri::format_label( date_i18n( 'M j', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ), $language ) ); ?></strong>
 							<span><?php echo esc_html( date_i18n( 'l', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ) ); ?></span>
 						</div>
 					</header>
@@ -61,7 +71,7 @@ defined( 'ABSPATH' ) || exit;
 						<?php foreach ( [ 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha' ] as $itmms_key ) : ?>
 							<span>
 								<b><?php echo esc_html( $this->prayer_label( $itmms_key, $language, ucfirst( $itmms_key ) ) ); ?></b>
-								<time><?php echo esc_html( (string) ( $itmms_prayers[ $itmms_key ]['time'] ?? '' ) ); ?></time>
+								<time><?php echo esc_html( ITMMS_Hijri::format_clock( (string) ( $itmms_prayers[ $itmms_key ]['time'] ?? '' ), $language ) ); ?></time>
 							</span>
 						<?php endforeach; ?>
 					</div>
@@ -76,26 +86,25 @@ defined( 'ABSPATH' ) || exit;
 					<tr>
 						<th scope="col"><?php echo esc_html( $labels['date'] ); ?></th>
 						<?php foreach ( $prayer_keys as $itmms_key ) : ?>
-							<th scope="col"><?php echo esc_html( $this->prayer_label( $itmms_key, $language, ucfirst( $itmms_key ) ) ); ?></th>
-							<?php if ( $show_iqamah && 'sunrise' !== $itmms_key ) : ?>
-								<th scope="col"><?php echo esc_html( $labels['iqamah'] ); ?></th>
-							<?php endif; ?>
+							<th scope="col" class="itmms-public-monthly__time-heading"><?php echo esc_html( $this->prayer_label( $itmms_key, $language, ucfirst( $itmms_key ) ) ); ?></th>
 						<?php endforeach; ?>
 					</tr>
 				</thead>
 				<tbody>
 					<?php foreach ( $data['days'] as $itmms_day ) : ?>
 						<?php $itmms_prayers = $this->indexed_prayers( (array) ( $itmms_day['prayers'] ?? [] ) ); ?>
-						<tr class="<?php echo (string) ( $itmms_day['date'] ?? '' ) === $today ? 'is-today' : ''; ?>">
+						<tr class="<?php echo (string) ( $itmms_day['date'] ?? '' ) === $today ? 'is-today' : ''; ?> <?php echo '5' === date_i18n( 'w', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ) ? 'is-friday' : ''; ?>">
 							<td>
-								<strong><?php echo esc_html( date_i18n( 'M j', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ) ); ?></strong>
+								<strong><?php echo esc_html( ITMMS_Hijri::format_label( date_i18n( 'M j', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ), $language ) ); ?></strong>
 								<span><?php echo esc_html( date_i18n( 'D', strtotime( (string) ( $itmms_day['date'] ?? 'now' ) ) ) ); ?></span>
 							</td>
 							<?php foreach ( $prayer_keys as $itmms_key ) : ?>
-								<td><?php echo esc_html( (string) ( $itmms_prayers[ $itmms_key ]['time'] ?? '' ) ); ?></td>
-								<?php if ( $show_iqamah && 'sunrise' !== $itmms_key ) : ?>
-									<td><?php echo esc_html( (string) ( $itmms_prayers[ $itmms_key ]['iqamah'] ?? '' ) ); ?></td>
-								<?php endif; ?>
+								<td class="itmms-public-monthly__time-cell">
+									<time><?php echo esc_html( ITMMS_Hijri::format_clock( (string) ( $itmms_prayers[ $itmms_key ]['time'] ?? '' ), $language ) ); ?></time>
+									<?php if ( $show_iqamah && ! in_array( $itmms_key, [ 'sunrise', 'ishraq', 'zawal' ], true ) && ! empty( $itmms_prayers[ $itmms_key ]['iqamah'] ) ) : ?>
+										<small><?php echo esc_html( $labels['iqamah'] . ' ' . ITMMS_Hijri::format_clock( (string) $itmms_prayers[ $itmms_key ]['iqamah'], $language ) ); ?></small>
+									<?php endif; ?>
+								</td>
 							<?php endforeach; ?>
 						</tr>
 					<?php endforeach; ?>
