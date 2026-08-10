@@ -3,12 +3,12 @@ Contributors: itsmanzur
 Tags: prayer times, mosque, islamic calendar, duas, quran
 Requires at least: 6.2
 Tested up to: 7.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Mosque management plugin for WordPress: prayer times, Jumuah & Minbar, Duas, Quran, Islamic calendar, TV display, events, and notices for Islamic centers.
+Mosque management for WordPress: prayer times, Jumuah & Minbar, Duas, Quran, Islamic calendar, TV display, events, and notices.
 
 == Description ==
 
@@ -223,14 +223,24 @@ Public widgets display only what an administrator has explicitly configured: pra
 
 == Screenshots ==
 
-1. MasjidOS Welcome — first-run guide with live prayer preview
-2. Dashboard — next prayer countdown and mosque overview
-3. Features — browse widgets and copy shortcodes
-4. Docs — beginner checklist and shortcode generators
-5. Public prayer times widget on a page
-6. TV display fullscreen mosque board
+1. Welcome — first-run guide with live prayer preview (Madani Masjid)
+2. TV Display — fullscreen mosque board with countdown and notices
+3. Dashboard — next prayer countdown and mosque overview
+4. Features — browse widgets and copy shortcodes
+5. Docs — beginner checklist and First 5 minutes guide
+6. Prayer Times — public widget with Iqamah and current prayer
+7. Jumuah — Friday sessions, khatib profile, and topic
+8. Islamic Articles — published article list with Read buttons
+9. Duas & Learning — duas, Quran verse, and Hadith widgets
+10. Notices & Events — scheduled notices and community events
 
 == Changelog ==
+
+= 1.3.0 =
+* Public widget polish — Prayer Times, Monthly Timetable, TV Display, Islamic Calendar, and Minbar/Khutbah surfaces (upcoming, this week’s khatib, archive, search).
+* Bangla/Arabic labels, digits, and empty states aligned across public widgets.
+* Plugin Check / coding standards fixes (i18n translators comments, escaping, readme name, prefixed template variables).
+* Bangla translation pack updated for newly introduced strings.
 
 = 1.2.0 =
 * **Welcome experience** — first-run screen with live prayer preview, setup pulse, and clear paths to Settings, Features, and TV display.
@@ -259,6 +269,9 @@ Public widgets display only what an administrator has explicitly configured: pra
 * Features page with live shortcode previews and Docs with shortcode generators.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Public widget polish (TV, calendar, khutbah surfaces), Plugin Check compliance fixes, and Bangla pack updates. Recommended for all sites.
 
 = 1.2.0 =
 Welcome screen, admin language switcher (English / Bangla / Arabic), Islamic Articles improvements, Minbar public widget docs, self-hosted fonts, and Docs polish for everyday mosque admins. Recommended update for all users.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MasjidOS
  * Description: Prayer times, Jumuah & Minbar, TV display, Duas, Quran, Hadith, articles, events, and notices for mosques.
- * Version:     1.2.0
+ * Version:     1.3.0
  * Author:      MasjidOS Team
  * Author URI:  https://profiles.wordpress.org/itsmanzur/
  * License:     GPL-2.0-or-later
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ITMMS_VERSION', '1.2.0' );
+define( 'ITMMS_VERSION', '1.3.0' );
 define( 'ITMMS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ITMMS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'ITMMS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -29,6 +29,7 @@ require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-roles.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-installer.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-iqamah-rules.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-settings.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-pro-bridge.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-hijri.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-prayer-times.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-prayer-timetable.php';
@@ -39,10 +40,22 @@ require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-announcements.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-events.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-khutbah.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-minbar.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-ask-imam.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-education.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-permissions.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-response.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-dashboard.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-prayer.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-widgets.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-content.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-minbar.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-rest.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-core.php';
 require_once ITMMS_PLUGIN_DIR . 'admin/class-itmms-admin.php';
+require_once ITMMS_PLUGIN_DIR . 'public/trait-itmms-public-helpers.php';
+require_once ITMMS_PLUGIN_DIR . 'public/trait-itmms-public-designs.php';
+require_once ITMMS_PLUGIN_DIR . 'public/trait-itmms-public-blocks.php';
+require_once ITMMS_PLUGIN_DIR . 'public/trait-itmms-public-display.php';
 require_once ITMMS_PLUGIN_DIR . 'public/class-itmms-public.php';
 
 register_activation_hook( __FILE__, [ 'ITMMS_Installer', 'activate' ] );
