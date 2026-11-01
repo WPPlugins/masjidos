@@ -2,9 +2,9 @@
 /**
  * Plugin Name: MasjidOS
  * Description: Prayer times, Jumuah & Minbar, TV display, Duas, Quran, Hadith, articles, events, and notices for mosques.
- * Version:     1.4.0
- * Author:      MasjidOS Team
- * Author URI:  https://profiles.wordpress.org/itsmanzur/
+ * Version:     1.5.0
+ * Author:      The Readscope
+ * Author URI:  https://thereadscope.com
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: masjidos
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ITMMS_VERSION', '1.4.0' );
+define( 'ITMMS_VERSION', '1.5.0' );
 define( 'ITMMS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ITMMS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'ITMMS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -58,6 +58,8 @@ require_once ITMMS_PLUGIN_DIR . 'public/trait-itmms-public-designs.php';
 require_once ITMMS_PLUGIN_DIR . 'public/trait-itmms-public-blocks.php';
 require_once ITMMS_PLUGIN_DIR . 'public/trait-itmms-public-display.php';
 require_once ITMMS_PLUGIN_DIR . 'public/class-itmms-public.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-review-notice.php';
+ITMMS_Review_Notice::init();
 
 register_activation_hook( __FILE__, [ 'ITMMS_Installer', 'activate' ] );
 register_deactivation_hook( __FILE__, [ 'ITMMS_Installer', 'deactivate' ] );
@@ -77,6 +79,19 @@ add_filter(
 	2
 );
 
+add_filter(
+	'override_load_textdomain',
+	static function ( bool $override, string $domain ): bool {
+		if ( 'masjidos' === $domain && 'en' === ITMMS_Settings::ui_language() ) {
+			return true;
+		}
+
+		return $override;
+	},
+	10,
+	2
+);
+
 add_action(
 	'init',
 	static function (): void {
@@ -87,6 +102,7 @@ add_action(
 
 		// English uses source strings; no pack required.
 		if ( 'en_US' === $locale || 'en' === $locale ) {
+			unload_textdomain( 'masjidos', true );
 			return;
 		}
 
