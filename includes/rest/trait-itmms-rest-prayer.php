@@ -22,7 +22,7 @@ trait ITMMS_REST_Prayer {
 	/**
 	 * Return prayer times for a specific Gregorian date (public headless JSON).
 	 */
-	public function get_prayer_times_date( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	public function get_prayer_times_date( WP_REST_Request $request ) {
 		$date_str = (string) $request->get_param( 'date' );
 		$settings = ITMMS_Settings::get_all();
 		try {
@@ -38,6 +38,61 @@ trait ITMMS_REST_Prayer {
 
 		$day = ITMMS_Prayer_Times::for_date( $date->setTime( 0, 0, 0 ), $settings );
 		return $this->public_cached_response( ITMMS_SalahAPI::headless_day( $day ), 120 );
+	}
+
+	/**
+	 * Preview today's calculated times for coordinates typed in Settings (not saved).
+	 */
+	public function preview_prayer_times( WP_REST_Request $request ) {
+		$params    = $request->get_json_params() ?: [];
+		$latitude  = isset( $params['latitude'] ) && is_numeric( $params['latitude'] ) ? (float) $params['latitude'] : null;
+		$longitude = isset( $params['longitude'] ) && is_numeric( $params['longitude'] ) ? (float) $params['longitude'] : null;
+		if ( null === $latitude || null === $longitude || abs( $latitude ) > 90 || abs( $longitude ) > 180 ) {
+			return new WP_Error( 'itmms_invalid_coordinates', __( 'Enter a valid latitude (-90 to 90) and longitude (-180 to 180).', 'masjidos' ), [ 'status' => 400 ] );
+		}
+
+		$settings                   = ITMMS_Settings::get_all();
+		$settings['latitude']       = $latitude;
+		$settings['longitude']      = $longitude;
+		$settings['prayer_source']  = 'local';
+		$settings['prayer_offsets'] = [];
+		$timezone_name              = isset( $params['timezone'] ) ? sanitize_text_field( (string) $params['timezone'] ) : '';
+		if ( '' !== $timezone_name ) {
+			$settings['timezone'] = $timezone_name;
+		}
+		if ( ! empty( $params['calculation_method'] ) ) {
+			$settings['calculation_method'] = sanitize_key( (string) $params['calculation_method'] );
+		}
+		if ( ! empty( $params['asr_method'] ) ) {
+			$settings['asr_method'] = sanitize_key( (string) $params['asr_method'] );
+		}
+
+		try {
+			$timezone = new DateTimeZone( (string) ( $settings['timezone'] ?? wp_timezone_string() ) );
+		} catch ( Exception $e ) {
+			$timezone = wp_timezone();
+		}
+
+		$day    = ITMMS_Prayer_Times::calculated_for_date( new DateTimeImmutable( 'today', $timezone ), $settings, false );
+		$wanted = [ 'fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha' ];
+		$rows   = [];
+		foreach ( (array) ( $day['prayers'] ?? [] ) as $prayer ) {
+			if ( in_array( $prayer['key'] ?? '', $wanted, true ) ) {
+				$rows[] = [
+					'key'  => (string) $prayer['key'],
+					'name' => (string) ( $prayer['name'] ?? '' ),
+					'time' => (string) ( $prayer['time'] ?? '' ),
+				];
+			}
+		}
+
+		return rest_ensure_response(
+			[
+				'date'     => (string) ( $day['date'] ?? '' ),
+				'timezone' => $timezone->getName(),
+				'prayers'  => $rows,
+			]
+		);
 	}
 
 	/**
@@ -123,7 +178,7 @@ trait ITMMS_REST_Prayer {
 		);
 	}
 
-	public function import_prayer_timetable( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	public function import_prayer_timetable( WP_REST_Request $request ) {
 		$params  = $request->get_json_params();
 		$csv     = isset( $params['csv'] ) ? (string) $params['csv'] : '';
 		$mode    = isset( $params['mode'] ) ? sanitize_key( (string) $params['mode'] ) : 'merge';

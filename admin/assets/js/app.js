@@ -351,10 +351,17 @@
 			} ).catch( function () {
 				select.disabled = false;
 				select.value = previous;
-				window.alert( __( 'Could not save. Please try again.', 'masjidos' ) );
+				window.itmms.toast( __( 'Could not save. Please try again.', 'masjidos' ), 'error' );
 			} );
 		} );
 	}
+
+	window.addEventListener( 'beforeunload', function ( event ) {
+		if ( window.itmms && window.itmms.settingsDirty ) {
+			event.preventDefault();
+			event.returnValue = '';
+		}
+	} );
 
 	function ensureWpMenuToggle() {
 		var existing = document.getElementById( 'itmms-wp-menu-toggle' );
@@ -481,6 +488,10 @@
 				var settingsTab = btn.getAttribute( 'data-settings-tab' );
 				var docsTab = btn.getAttribute( 'data-docs-tab' );
 
+				if ( window.itmms.settingsDirty && 'minbar' === tab && ! window.itmms.confirmClick( btn, __( 'You have unsaved settings. Click again to leave without saving.', 'masjidos' ) ) ) {
+					return;
+				}
+
 				if ( minbarTab ) {
 					state.minbarTab = minbarTab;
 				}
@@ -554,9 +565,91 @@
 		} );
 
 		var form = document.getElementById( 'itmms-settings-form' );
+		window.itmms.settingsDirty = false;
+		var locationTouched = false;
 		if ( form ) {
+			function markDirty( event ) {
+				window.itmms.settingsDirty = true;
+				var target = event && event.target;
+				if ( target && target.name && /^(city|country|latitude|longitude|timezone)$/.test( target.name ) ) {
+					locationTouched = true;
+				}
+				var saveStatus = document.getElementById( 'itmms-save-status' );
+				if ( saveStatus ) {
+					saveStatus.textContent = __( 'Unsaved changes', 'masjidos' );
+				}
+			}
+			form.addEventListener( 'input', markDirty );
+			form.addEventListener( 'change', markDirty );
+
+			var coordTimer = 0;
+			var coordSeq = 0;
+			function coordsValid() {
+				var lat = form.elements.latitude ? form.elements.latitude.value.trim() : '';
+				var lng = form.elements.longitude ? form.elements.longitude.value.trim() : '';
+				var latNum = Number( lat );
+				var lngNum = Number( lng );
+				return '' !== lat && '' !== lng && isFinite( latNum ) && isFinite( lngNum ) && Math.abs( latNum ) <= 90 && Math.abs( lngNum ) <= 180;
+			}
+			function refreshCoordFeedback() {
+				var box = document.getElementById( 'itmms-coord-feedback' );
+				if ( ! box || ! form.elements.latitude || ! form.elements.longitude ) {
+					return;
+				}
+				var ok = coordsValid();
+				form.elements.latitude.setAttribute( 'aria-invalid', ok ? 'false' : 'true' );
+				form.elements.longitude.setAttribute( 'aria-invalid', ok ? 'false' : 'true' );
+				if ( ! ok ) {
+					box.className = 'itmms-field itmms-field-wide itmms-coord-feedback is-error';
+					box.textContent = __( 'Enter a valid latitude (-90 to 90) and longitude (-180 to 180).', 'masjidos' );
+					return;
+				}
+				var seq = ++coordSeq;
+				box.className = 'itmms-field itmms-field-wide itmms-coord-feedback';
+				box.textContent = __( 'Checking today\'s times for these coordinates...', 'masjidos' );
+				api( 'prayer-times/preview', {
+					method: 'POST',
+					body: JSON.stringify( {
+						latitude: form.elements.latitude.value.trim(),
+						longitude: form.elements.longitude.value.trim(),
+						timezone: form.elements.timezone ? form.elements.timezone.value.trim() : '',
+						calculation_method: form.elements.calculation_method ? form.elements.calculation_method.value : '',
+						asr_method: form.elements.asr_method ? form.elements.asr_method.value : ''
+					} )
+				} ).then( function ( res ) {
+					if ( seq !== coordSeq ) {
+						return;
+					}
+					var parts = ( res.prayers || [] ).map( function ( p ) {
+						return prayerNameLabel( p ) + ' ' + p.time;
+					} );
+					box.className = 'itmms-field itmms-field-wide itmms-coord-feedback is-ok';
+					box.textContent = __( 'Today at these coordinates:', 'masjidos' ) + ' ' + parts.join( ' \u00b7 ' );
+				} ).catch( function ( error ) {
+					if ( seq !== coordSeq ) {
+						return;
+					}
+					box.className = 'itmms-field itmms-field-wide itmms-coord-feedback is-error';
+					box.textContent = ( error && error.message ) || __( 'Could not calculate times for these coordinates.', 'masjidos' );
+				} );
+			}
+			function scheduleCoordFeedback( event ) {
+				var name = event && event.target && event.target.name;
+				if ( ! /^(latitude|longitude|timezone|calculation_method|asr_method)$/.test( name || '' ) ) {
+					return;
+				}
+				window.clearTimeout( coordTimer );
+				coordTimer = window.setTimeout( refreshCoordFeedback, 600 );
+			}
+			form.addEventListener( 'input', scheduleCoordFeedback );
+			form.addEventListener( 'change', scheduleCoordFeedback );
 			form.addEventListener( 'submit', function ( event ) {
 				event.preventDefault();
+				if ( ! coordsValid() ) {
+					refreshCoordFeedback();
+					window.itmms.toast( __( 'Enter a valid latitude (-90 to 90) and longitude (-180 to 180).', 'masjidos' ), 'error' );
+					return;
+				}
 				var payload = Object.assign( {}, state.settings );
 				new FormData( form ).forEach( function ( value, key ) {
 					payload[ key ] = value;
@@ -612,6 +705,9 @@
 				payload.jumuah.sessions = payload.jumuah.sessions.filter( Boolean );
 				payload.jumuah.khutbah_time = payload.jumuah.sessions[0] ? payload.jumuah.sessions[0].khutbah_time : '';
 				payload.jumuah.jamaat_time = payload.jumuah.sessions[0] ? payload.jumuah.sessions[0].jamaat_time : '';
+				if ( locationTouched ) {
+					payload.location_confirmed = true;
+				}
 				saveSettings( payload );
 			} );
 		}
@@ -661,7 +757,7 @@
 		app.querySelectorAll( '[data-delete-announcement]' ).forEach( function ( button ) {
 			button.addEventListener( 'click', function () {
 				var id = Number( button.getAttribute( 'data-delete-announcement' ) );
-				if ( ! window.confirm( __( 'Delete this notice permanently?', 'masjidos' ) ) ) {
+				if ( ! window.itmms.confirmClick( button, __( 'Delete this notice permanently?', 'masjidos' ) ) ) {
 					return;
 				}
 				button.disabled = true;
@@ -673,7 +769,7 @@
 					switchTab( 'announcements' );
 				} ).catch( function ( error ) {
 					button.disabled = false;
-					window.alert( error.message );
+					window.itmms.toast( error.message, 'error' );
 				} );
 			} );
 		} );
@@ -725,7 +821,7 @@
 		app.querySelectorAll( '[data-delete-event]' ).forEach( function ( button ) {
 			button.addEventListener( 'click', function () {
 				var id = Number( button.getAttribute( 'data-delete-event' ) );
-				if ( ! window.confirm( __( 'Delete this event permanently?', 'masjidos' ) ) ) {
+				if ( ! window.itmms.confirmClick( button, __( 'Delete this event permanently?', 'masjidos' ) ) ) {
 					return;
 				}
 				button.disabled = true;
@@ -737,7 +833,7 @@
 					switchTab( 'events' );
 				} ).catch( function ( error ) {
 					button.disabled = false;
-					window.alert( error.message );
+					window.itmms.toast( error.message, 'error' );
 				} );
 			} );
 		} );
@@ -843,7 +939,7 @@
 		if ( detectBtn ) {
 			detectBtn.addEventListener( 'click', function () {
 				if ( ! navigator.geolocation ) {
-					window.alert( __( 'Geolocation is not supported by your browser.', 'masjidos' ) );
+					window.itmms.toast( __( 'Geolocation is not supported by your browser.', 'masjidos' ), 'warning' );
 					return;
 				}
 				detectBtn.disabled = true;
@@ -859,10 +955,12 @@
 						if ( latInput ) {
 							latInput.value = lat;
 							state.settings.latitude = lat;
+							latInput.dispatchEvent( new Event( 'input', { bubbles: true } ) );
 						}
 						if ( lngInput ) {
 							lngInput.value = lng;
 							state.settings.longitude = lng;
+							lngInput.dispatchEvent( new Event( 'input', { bubbles: true } ) );
 						}
 
 						// Detect timezone based on browser if supported
@@ -894,12 +992,12 @@
 
 						detectBtn.disabled = false;
 						detectBtn.innerHTML = originalText;
-						window.alert( __( 'Location detected and coordinates updated.', 'masjidos' ) );
+						window.itmms.toast( __( 'Location detected and coordinates updated.', 'masjidos' ), 'success' );
 					},
 					function ( error ) {
 						detectBtn.disabled = false;
 						detectBtn.innerHTML = originalText;
-						window.alert( __( 'Unable to detect location. Please input coordinates manually.', 'masjidos' ) );
+						window.itmms.toast( __( 'Unable to detect location. Please input coordinates manually.', 'masjidos' ), 'warning' );
 					},
 					{ enableHighAccuracy: true, timeout: 8000 }
 				);
@@ -916,7 +1014,7 @@
 						setTimeout( function () { btn.textContent = originalText; }, 2000 );
 					} );
 				} else {
-					window.alert( __( 'Copy failed. Please copy the URL manually.', 'masjidos' ) );
+					window.itmms.toast( __( 'Copy failed. Please copy the URL manually.', 'masjidos' ), 'warning' );
 				}
 			} );
 		} );
