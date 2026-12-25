@@ -39,7 +39,7 @@
 				shortcode: '[masjidos_prayer_times]',
 				params: [
 					{ key: 'language', label: __( 'Language', 'masjidos' ), type: 'select', options: langs },
-					{ key: 'design', label: __( 'Design', 'masjidos' ), type: 'select', options: [ { v: 'classic', l: __( 'Classic', 'masjidos' ) }, { v: 'compact', l: __( 'Compact', 'masjidos' ) } ] },
+					{ key: 'design', label: __( 'Design', 'masjidos' ), type: 'select', options: [ { v: 'classic', l: __( 'Classic', 'masjidos' ) }, { v: 'compact', l: __( 'Compact', 'masjidos' ) }, { v: 'tiles', l: __( 'Prayer Tiles', 'masjidos' ) } ] },
 					{ key: 'iqamah', label: __( 'Show Iqamah', 'masjidos' ), type: 'toggle', default: 'yes' },
 					{ key: 'qibla', label: __( 'Show Qibla', 'masjidos' ), type: 'toggle', default: 'yes' }
 				],
@@ -459,8 +459,8 @@
 
 		var actions = '';
 		if ( f.proLocked && f.proUrl ) {
-			actions += '<a class="itmms-feat-btn itmms-feat-btn--preview" href="' + esc( f.proUrl ) + '" target="_blank" rel="noopener noreferrer">' +
-				icon( 'external' ) + '<span>' + esc( __( 'Learn about Pro', 'masjidos' ) ) + '</span></a>';
+			actions += '<a class="itmms-feat-btn itmms-feat-btn--preview"' + window.itmms.proLinkAttributes( f.proUrl ) + '>' +
+				icon( 'star' ) + '<span>' + esc( __( 'Learn about Pro', 'masjidos' ) ) + '</span></a>';
 		} else {
 			if ( hasParams ) {
 				actions += '<button type="button" class="itmms-feat-btn itmms-feat-btn--ghost" data-feat-customize="' + esc( f.id ) + '" aria-expanded="false">' +
@@ -769,6 +769,9 @@
 		var params = featState[ featId ] || {};
 		var queryString = f.restQuery ? f.restQuery( params ) : '';
 		var restBase = ( data.restUrl || '' ).replace( /\/$/, '' );
+		if ( restBase.indexOf( '?' ) !== -1 ) {
+			queryString = queryString.replace( '?', '&' );
+		}
 		var endpoint = restBase + '/' + f.restEndpoint + queryString;
 
 		fetch( endpoint, {

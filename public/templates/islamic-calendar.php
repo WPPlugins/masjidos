@@ -184,7 +184,7 @@ $month_dropdown_names = [
 $active_dropdown_months = $month_dropdown_names[ $language ] ?? $month_dropdown_names['en'];
 
 // Formatted month title label
-$current_month_title = date_i18n( 'F Y', $month_start->getTimestamp() );
+$current_month_title = date_i18n( 'F Y', (int) gmmktime( 0, 0, 0, $month, 1, $year ) );
 if ( 'bn' === $language ) {
 	$current_month_title = $active_dropdown_months[ $month ] . ' ' . ITMMS_Hijri::number( (string) $year, 'bn' );
 } elseif ( 'ar' === $language ) {
@@ -212,7 +212,7 @@ $max_cell_events   = 2;
 >
 	<div class="itmms-public-calendar__header">
 		<div>
-			<span class="itmms-public-calendar__eyebrow"><?php echo esc_html( $masjid_name ); ?></span>
+			<span class="itmms-public-calendar__eyebrow"><?php echo esc_html( $masjid_name ); ?> <?php echo $this->render_admin_quick_edit( 'events', $language ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 			<h2><?php echo esc_html( $atts['title'] ); ?></h2>
 			<p>
 				<span><?php echo esc_html( $current_month_title ); ?></span>

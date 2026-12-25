@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MasjidOS
  * Description: Prayer times, Jumuah & Minbar, TV display, Duas, Quran, Hadith, articles, events, and notices for mosques.
- * Version:     1.7.1
+ * Version:     1.8.0
  * Author:      The Readscope
  * Author URI:  https://thereadscope.com
  * License:     GPL-2.0-or-later
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ITMMS_VERSION', '1.7.1' );
+define( 'ITMMS_VERSION', '1.8.0' );
 define( 'ITMMS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ITMMS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'ITMMS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -38,10 +38,14 @@ require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-duas-azkar.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-duas-library.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-announcements.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-events.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-editor-data.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-block-look.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-templates.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-khutbah.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-minbar.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-ask-imam.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-education.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-editor-lists.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-permissions.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-response.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-dashboard.php';
@@ -49,6 +53,7 @@ require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-prayer.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-widgets.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-content.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-minbar.php';
+require_once ITMMS_PLUGIN_DIR . 'includes/rest/trait-itmms-rest-editor.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-rest.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/elementor/class-itmms-elementor.php';
 require_once ITMMS_PLUGIN_DIR . 'includes/class-itmms-core.php';

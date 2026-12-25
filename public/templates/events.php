@@ -69,7 +69,7 @@ $itmms_count_label = 1 === $itmms_count
 <section class="itmms-public-events itmms-public-events--list itmms-public-events--lang-<?php echo esc_attr( $language ); ?>">
 	<header class="itmms-public-events__header">
 		<div>
-			<span class="itmms-public-events__eyebrow"><?php echo esc_html( $location ?: get_bloginfo( 'name' ) ); ?></span>
+			<span class="itmms-public-events__eyebrow"><?php echo esc_html( $location ?: get_bloginfo( 'name' ) ); ?> <?php echo $this->render_admin_quick_edit( 'events', $language ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 			<h2><?php echo esc_html( (string) $atts['title'] ); ?></h2>
 		</div>
 		<b><?php echo esc_html( $itmms_count_label ); ?></b>
@@ -80,14 +80,14 @@ $itmms_count_label = 1 === $itmms_count
 			$itmms_start_ts = strtotime( (string) $itmms_event['start_time'] );
 			$itmms_end_ts   = ! empty( $itmms_event['end_time'] ) ? strtotime( (string) $itmms_event['end_time'] ) : false;
 			$itmms_day_raw  = date_i18n( 'd', $itmms_start_ts );
-			$itmms_month    = date_i18n( 'M', $itmms_start_ts );
-			$itmms_weekday  = date_i18n( 'D', $itmms_start_ts );
+			$itmms_month    = ITMMS_Hijri::format_date( 'M', (int) $itmms_start_ts, $language );
+			$itmms_weekday  = ITMMS_Hijri::format_date( 'D', (int) $itmms_start_ts, $language );
 			$itmms_day      = class_exists( 'ITMMS_Hijri' )
 				? ITMMS_Hijri::number( (string) $itmms_day_raw, $language )
 				: (string) $itmms_day_raw;
-			$itmms_date     = date_i18n( get_option( 'date_format' ), $itmms_start_ts );
-			$itmms_time     = date_i18n( get_option( 'time_format' ), $itmms_start_ts );
-			$itmms_range    = $itmms_end_ts ? $itmms_time . ' ' . $itmms_labels['to'] . ' ' . date_i18n( get_option( 'time_format' ), $itmms_end_ts ) : $itmms_time;
+			$itmms_date     = ITMMS_Hijri::format_date( (string) get_option( 'date_format' ), (int) $itmms_start_ts, $language );
+			$itmms_time     = ITMMS_Hijri::format_date( (string) get_option( 'time_format' ), (int) $itmms_start_ts, $language );
+			$itmms_range    = $itmms_end_ts ? $itmms_time . ' ' . $itmms_labels['to'] . ' ' . ITMMS_Hijri::format_date( (string) get_option( 'time_format' ), (int) $itmms_end_ts, $language ) : $itmms_time;
 
 			$itmms_diff      = $itmms_start_ts - time();
 			$itmms_days_left = (int) ceil( $itmms_diff / DAY_IN_SECONDS );

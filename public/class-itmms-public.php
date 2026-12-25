@@ -58,6 +58,7 @@ final class ITMMS_Public {
 		// Register Gutenberg blocks.
 		add_action( 'init', [ $this, 'register_blocks' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_block_editor_assets' ] );
+		add_action( 'enqueue_block_assets', [ $this, 'enqueue_block_canvas_styles' ] );
 
 		// Register TV Display rewrites and redirects.
 		add_action( 'init', [ $this, 'register_display_rewrites' ] );
@@ -122,10 +123,7 @@ final class ITMMS_Public {
 		$meta = $data['meta'];
 		$next = $data['next_prayer'];
 		$next_name = isset( $next['key'] ) ? $this->prayer_label( (string) $next['key'], $language, (string) ( $next['name'] ?? '' ) ) : (string) ( $next['name'] ?? '' );
-		$date_label = ITMMS_Hijri::format_label(
-			date_i18n( get_option( 'date_format' ), strtotime( (string) ( $data['date'] ?? 'now' ) ) ),
-			$language
-		);
+		$date_label = ITMMS_Hijri::format_date( (string) get_option( 'date_format' ), (int) strtotime( (string) ( $data['date'] ?? 'now' ) ), $language );
 		$show_hijri = 'no' !== strtolower( (string) $atts['hijri'] );
 		$hijri_label = $show_hijri ? $this->hijri_label_for_date( (string) ( $data['date'] ?? 'now' ), $settings, $language ) : '';
 		$show_qibla = 'yes' === strtolower( (string) $atts['qibla'] );
@@ -146,6 +144,13 @@ final class ITMMS_Public {
 		$trust_note = (string) ( $labels['moon_note'] ?? '' );
 
 		if ( empty( $designs[ $design ] ) || 'free' !== ( $designs[ $design ]['tier'] ?? 'free' ) ) {
+			$atts['language'] = $language;
+			foreach ( $data['prayers'] as $index => $prayer ) {
+				$data['prayers'][ $index ]['name'] = $this->prayer_label( (string) ( $prayer['key'] ?? '' ), $language, (string) ( $prayer['name'] ?? '' ) );
+			}
+			if ( is_array( $next ) ) {
+				$data['next_prayer']['name'] = $next_name;
+			}
 			$rendered = apply_filters( 'masjidos_render_prayer_widget_design', '', $design, $data, $atts, $designs );
 			if ( is_string( $rendered ) && '' !== $rendered ) {
 				return $this->safe_kses( $rendered );
@@ -155,7 +160,7 @@ final class ITMMS_Public {
 		}
 
 		ob_start();
-		$template_path = $this->get_template_path( 'prayer-times.php' );
+		$template_path = $this->get_template_path( 'tiles' === $design ? 'prayer-tiles.php' : 'prayer-times.php' );
 		if ( file_exists( $template_path ) ) {
 			include $template_path;
 		}
@@ -251,6 +256,7 @@ final class ITMMS_Public {
 		}
 
 		if ( empty( $designs[ $design ] ) || 'free' !== ( $designs[ $design ]['tier'] ?? 'free' ) ) {
+			$atts['language'] = $language;
 			$rendered = apply_filters( 'masjidos_render_monthly_prayer_widget_design', '', $design, $data, $atts, $designs );
 			if ( is_string( $rendered ) && '' !== $rendered ) {
 				return $this->safe_kses( $rendered );
@@ -416,7 +422,7 @@ final class ITMMS_Public {
 			$design = 'cards';
 		}
 
-		$category = sanitize_key( (string) $atts['category'] ) ?: 'all';
+		$category = sanitize_key( sanitize_title( (string) $atts['category'] ) ) ?: 'all';
 		$custom_only = 'yes' === strtolower( (string) $atts['custom'] );
 		$limit = max( 1, min( $custom_only ? 50 : 12, absint( $atts['limit'] ) ?: 4 ) );
 		$show_source = 'no' !== strtolower( (string) $atts['source'] );
@@ -424,7 +430,8 @@ final class ITMMS_Public {
 		$show_share = 'no' !== strtolower( (string) $atts['share'] );
 		$show_audio = 'no' !== strtolower( (string) $atts['audio'] );
 		$items = ITMMS_Duas_Azkar::items( $language, $category, $limit, $custom_only );
-		$category_labels = ITMMS_Duas_Azkar::category_labels( $language );
+		// The names of the masjid's own categories; the built-in ones are already translated.
+		$category_labels = ITMMS_Duas_Azkar::category_labels( $language ) + ITMMS_Duas_Library::category_options();
 		$category_label = $category_labels[ $category ] ?? ucwords( str_replace( '-', ' ', $category ) );
 
 		if ( empty( $items ) ) {
@@ -614,7 +621,7 @@ final class ITMMS_Public {
 			return '<div class="itmms-public-announcement-empty">' .
 				'<strong>' . esc_html__( 'Jumuah widget is disabled', 'masjidos' ) . '</strong>' .
 				'<p>' . esc_html__( 'Enable Jumuah in Prayer Setup → Jumuah, then publish this block or shortcode.', 'masjidos' ) . '</p>' .
-				'<code>[masjidos_jumuah]</code>' .
+				'<code>&#091;masjidos_jumuah&#093;</code>' .
 			'</div>';
 		}
 
@@ -622,6 +629,7 @@ final class ITMMS_Public {
 		$designs = $this->get_jumuah_designs();
 		$language = $this->normalize_language( (string) $atts['language'] );
 		$labels = $this->jumuah_labels( $language );
+		$atts['language'] = $language;
 		$show_meta = 'yes' === strtolower( (string) $atts['meta'] );
 		$is_compact = 'compact' === $design;
 		if ( ! $has_custom_title ) {
